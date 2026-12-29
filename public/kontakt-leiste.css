@@ -1,0 +1,9 @@
+/* Feste Kontaktleiste am unteren Rand, nur auf schmalen Bildschirmen */
+.kontakt-leiste{display:none}
+@media (max-width:640px){
+  .kontakt-leiste{position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e5e5e5}
+  .kontakt-leiste a{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #111;border-radius:8px;font-size:.9375rem;font-weight:600;color:#111;background:#fff;text-decoration:none}
+  .kontakt-leiste a.kl-anfrage{background:#111;color:#fff}
+  body{padding-bottom:calc(63px + env(safe-area-inset-bottom))}
+}
+@media print{.kontakt-leiste{display:none}}

@@ -34,15 +34,19 @@
 {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+  "@id": "https://stromschwaben.de/#unternehmen",
   "name": "StromSchwaben",
   "description": "Beratung und Projektbegleitung für Solaranlagen und Klimaanlagen im Raum Stuttgart, Esslingen und Karlsruhe.",
-  "url": "https://stromschwaben.de",
+  "url": "https://stromschwaben.de/",
+  "image": "https://stromschwaben.de/og-image.png",
+  "sameAs": ["https://www.instagram.com/stromschwaben.de/", "https://www.linkedin.com/company/stromschwaben-de/"],
   "email": "info@stromschwaben.de",
   "telephone": "+49 711 35872858",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Hintere Gasse 53",
     "addressLocality": "Filderstadt",
+    "addressRegion": "Baden-Württemberg",
     "postalCode": "70794",
     "addressCountry": "DE"
   },
@@ -551,6 +555,7 @@ nav a.nav-wissen{color:var(--black);font-weight:700;box-shadow:inset 0 -2px 0 va
   .wissen-band-links a:not(.wb-btn){display:none}
 }
 
+.hero h1 .h1-ort{display:block;font-size:1rem;font-weight:600;line-height:1.5;letter-spacing:0;color:var(--muted);margin-bottom:14px}
 /* Anfrage-Fenster oben */
 #anfrage{border:0;padding:0;margin:72px auto auto;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 96px);border-radius:12px;background:var(--white);color:var(--black);box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:auto}
 #anfrage::backdrop{background:rgba(0,0,0,.45)}
@@ -570,6 +575,7 @@ nav a.nav-wissen{color:var(--black);font-weight:700;box-shadow:inset 0 -2px 0 va
   .af-zeile{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="/kontakt-leiste.css">
 </head>
 <body>
 
@@ -631,8 +637,7 @@ nav a.nav-wissen{color:var(--black);font-weight:700;box-shadow:inset 0 -2px 0 va
     <source src="hero-bg.mp4" type="video/mp4">
   </video>
   <div class="wrap" style="position:relative;z-index:1">
-    <h1 aria-label="Solarberatung im Raum Stuttgart, Esslingen und Karlsruhe. StromSchwaben plant unabhängig und herstellerneutral.">Die Anlage, die zu deinem Haus passt.<br><span style="color:var(--sun)">Nicht die, die gerade verfügbar ist.</span></h1>
-    <p style="font-size:0.9375rem;opacity:0.45;font-weight:600;margin-top:2px;margin-bottom:40px">Solaranlagen und Klimaanlagen im Raum Stuttgart, Esslingen und Karlsruhe.</p>
+    <h1 style="margin-bottom:40px"><span class="h1-ort">Solar- und Klimaanlagen im Raum Stuttgart, Esslingen und Karlsruhe</span> Die Anlage, die zu deinem Haus passt.<br><span style="color:var(--sun)">Nicht die, die gerade verfügbar ist.</span></h1>
     <div class="hero-btns">
       <a href="#kontakt" class="btn-dark">Schreib uns</a>
       <a href="solar-rechner.html" class="btn-plain" style="background:var(--white);border-color:var(--black)">Potenzial berechnen</a>
@@ -1515,6 +1520,10 @@ function setKontaktThema(value) {
 })();
 </script>
 
+<nav class="kontakt-leiste" aria-label="Kontakt">
+  <a href="tel:+4971135872858">Anrufen</a>
+  <a href="#kontakt" class="kl-anfrage">Anfrage</a>
+</nav>
 </body>
 <script>
 window.addEventListener('load', function() {
