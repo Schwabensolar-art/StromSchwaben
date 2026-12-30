@@ -20,7 +20,9 @@
 .leistung .ablauf p{margin-top:6px;font-size:.92rem;color:#444}
 .leistung .schmal{max-width:calc(var(--read) + 2*var(--pad))}
 .leistung .schmal>p:not(.disclaimer){margin-top:12px;color:#333}
-.leistung .schmal>p a,.leistung .antwort a{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+.leistung .schmal>ul{margin:12px 0 0;padding-left:20px;color:#333}
+.leistung .schmal>ul li{list-style:disc;margin-top:6px}
+.leistung .schmal>p a,.leistung .schmal>ul a,.leistung .antwort a{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
 .leistung summary h3{font-size:1rem;font-weight:650}
 @media(max-width:960px){
   .leistung .kopf-raster{grid-template-columns:minmax(0,1fr)}
@@ -50,5 +52,6 @@
 @media(max-width:960px){.leistung .zwei{grid-template-columns:1fr}}
 @media(max-width:640px){.leistung .bilder{grid-template-columns:1fr}}
 .leistung h2+.danach{margin:0 0 16px}
+.leistung .danach+.arten{margin-top:16px}
 .leistung .wrap>h3{margin-top:28px;font-size:1.06rem;font-weight:700;letter-spacing:-.015em}
 .leistung .wrap>h3+.danach{margin-top:8px}

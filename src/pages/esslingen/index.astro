@@ -1,0 +1,130 @@
+---
+import Leistung from '../../layouts/Leistung.astro';
+
+const titel = 'Solaranlage und Klimaanlage in Esslingen';
+const beschreibung = 'Solar und Klima in Esslingen am Neckar: Was in der geschützten Altstadt erlaubt ist, welche Förderung es gibt, was dein Dach bringt und wer kostenlos berät.';
+
+const fragen: { f: string; a: string }[] = [
+  {
+    f: 'Darf ich in der Esslinger Altstadt eine Solaranlage bauen?',
+    a: '<p>Ja, aber nur mit Genehmigung. Die Altstadt und die angrenzenden Viertel stehen als Gesamtanlage unter Denkmalschutz, auch wenn dein Haus selbst kein Denkmal ist. Die Denkmalschutzbehörde der Stadt entscheidet in jedem Fall einzeln. Sie muss zustimmen, wenn die Anlage das Stadtbild nur unerheblich beeinträchtigt.</p>',
+  },
+  {
+    f: 'Woher weiß ich, ob mein Haus im geschützten Gebiet liegt?',
+    a: '<p>Das zeigt die Karte auf der <a href="https://www.esslingen.de/wohnen-und-bauen/denkmalschutz" target="_blank" rel="noopener">Seite der Stadt zum Denkmalschutz</a>. Dort erfährst du auch, an wen du dich wenden kannst, wenn du dir nicht sicher bist. Frag nach, bevor du etwas beauftragst.</p>',
+  },
+  {
+    f: 'Zahlt die Stadt Esslingen einen Zuschuss für Solaranlagen?',
+    a: '<p>Wir haben keinen gefunden. Die Stadt verweist auf ihrer Förderseite nur auf Programme von EU, Bund und Land (Stand: 30. Dezember 2026). Stuttgart und Filderstadt haben eigene Programme, die gelten aber nur für Gebäude im jeweiligen Stadtgebiet.</p>',
+  },
+  {
+    f: 'Wer ist in Esslingen der Netzbetreiber?',
+    a: '<p>Das Stromnetz betreibt Netze BW. Die Stadtwerke Esslingen kümmern sich um Wasser, Erdgas und Wärme. Deine Solaranlage wird also bei Netze BW angemeldet, auch wenn du deinen Strom bei den Stadtwerken kaufst. Wie das abläuft, steht im Ratgeber <a href="/wissen/solaranlage-einbau-ablauf-anmeldung/">Solaranlage einbauen</a>.</p>',
+  },
+  {
+    f: 'Brauche ich in der Altstadt auch für eine Klimaanlage eine Genehmigung?',
+    a: '<p>Plane damit. Die Satzung verlangt für bauliche Veränderungen am geschützten Stadtbild eine Genehmigung, auch wenn sonst keine Baugenehmigung nötig wäre. Ein Außengerät an Fassade oder Dach kann darunter fallen. Kläre das mit der Denkmalschutzbehörde, bevor du bestellst.</p>',
+  },
+];
+
+const quellen = [
+  { herausgeber: 'Stadt Esslingen am Neckar', titel: 'Satzung über die Gesamtanlage „Esslingen am Neckar“ (in Kraft seit 1. August 2015)', url: 'https://www.esslingen.de/site/Esslingen_Layout_2022/get/documents_E501927659/es/Datenquelle-Esslingen-2022/Ortsrecht/6_Bau_Wohnungswesen/Ortsrecht%20ES%20Internet%206-3.pdf' },
+  { herausgeber: 'Stadt Esslingen am Neckar', titel: 'Denkmalschutz', url: 'https://www.esslingen.de/wohnen-und-bauen/denkmalschutz' },
+  { herausgeber: 'Regierungspräsidium Stuttgart', titel: 'Rund ein Jahr Sonnenenergie auf dem Landesamt für Denkmalpflege', url: 'https://rps.baden-wuerttemberg.de/presse/artikel/rund-ein-jahr-sonnenenergie-auf-dem-landesamt-fuer-denkmalpflege-denkmalschutz-und-klimaschutz-vereint/' },
+  { herausgeber: 'Stadt Esslingen am Neckar', titel: 'Projekte und Förderungen', url: 'https://www.esslingen.de/mobilitaet-und-klimaschutz/klima-und-umwelt/projekte-und-foerderungen' },
+  { herausgeber: 'Klimaschutzagentur des Landkreises Esslingen', titel: 'Energieberatung für Privatpersonen', url: 'https://ksa-es.de/privatpersonen/' },
+  { herausgeber: 'Netze BW', titel: 'Grundversorger Strom im Netzgebiet der Netze BW', url: 'https://assets.cdn.netze-bw.de/xytfb1vrn7of/5tQSMINvJrcBNv079G3Htm/96b82ffcb02287bb2d97ddddc11e2aad/grundversorger-strom-netze-bw-gmbh.pdf' },
+  { herausgeber: 'Stadtwerke Esslingen', titel: 'Netze', url: 'https://www.swe.de/de/netze/' },
+  { herausgeber: 'Europäische Kommission (JRC)', titel: 'PVGIS 5.3, eigene Berechnung vom 18. November 2026', url: 'https://re.jrc.ec.europa.eu/pvg_tools/de/' },
+];
+
+// PVGIS für Esslingen bei 35 Grad (siehe Ratgeber pv-ertrag-region-stuttgart), kWh pro kWp und Jahr
+const ertrag: [string, number][] = [['Süd', 1129], ['West', 881]];
+const zahl = (n: number) => n.toLocaleString('de-DE', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+---
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir sitzen in Filderstadt, im selben Landkreis, und planen in ganz Esslingen. Den Einbau übernimmt unser Partnerbetrieb Celaris aus Karlsruhe."
+  punkte={[
+    ['Kurzer Weg.', 'Wir kommen aus dem Landkreis und schauen uns dein Haus vor Ort an.'],
+    ['Direkter Kontakt.', 'Du sprichst mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn sich eine Anlage für dich nicht lohnt, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Einbau von Photovoltaik- und Klimaanlagen"
+  gebiet={['Esslingen am Neckar']}
+  formular={{
+    formular: 'Ortsseite Esslingen', betreff: 'Anfrage über die Seite Esslingen', ort: 'Esslingen',
+    frage: { name: 'stand', text: 'Wo stehst du gerade?', optionen: ['Ich bin noch ganz am Anfang', 'Ich plane konkret', 'Ich habe schon ein Angebot', 'Es geht um Halle, Büro oder Praxis'] },
+  }}
+  fragenTitel="Häufige Fragen aus Esslingen"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
+  <section class="sec">
+    <div class="wrap">
+      <h2>Solar in der geschützten Altstadt</h2>
+      <p class="danach">Rund um die Altstadt gilt eine eigene Satzung. Sie schützt das Stadtbild, auch den Blick von den Hängen auf die Dächer. Solaranlagen brauchen dort eine Genehmigung. Außerhalb dieses Gebiets betrifft dich das vor allem, wenn dein Haus selbst ein Denkmal ist.</p>
+      <p class="danach">Dass es geht, zeigt das Landesamt für Denkmalpflege auf seinem eigenen denkmalgeschützten Haus in Esslingen. Dort liegen drei Arten von Solaranlagen:</p>
+      <div class="arten">
+        <div>
+          <h3>Normale Module</h3>
+          <p>Sie liegen auf dem Dach eines Nebengebäudes, das man von der Straße nicht sieht.</p>
+        </div>
+        <div>
+          <h3>Matte schwarze Module</h3>
+          <p>Sie liegen auf dem dunklen Ziegeldach des Altbaus und halten Abstand zu den Dachkanten.</p>
+        </div>
+        <div>
+          <h3>Solarziegel</h3>
+          <p>Sie ersetzen auf einem Teil des Altbaus die normalen Dachziegel.</p>
+        </div>
+      </div>
+      <p class="danach">Zusammen haben die drei Flächen vom Juni 2024 bis Juni 2025 rund 46.700 Kilowattstunden Strom geliefert. Abgelehnt wird eine Anlage auf einem Denkmal laut Regierungspräsidium nur noch, wenn sie das Gebäude erheblich beeinträchtigt.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>Was dein Dach in Esslingen bringt</h2>
+      <p class="danach">So viel Strom liefert eine Solaranlage im Jahr bei 35 Grad Dachneigung:</p>
+      <table class="tabelle">
+        <thead><tr><th scope="col">Dach zeigt nach</th><th scope="col">pro kWp</th><th scope="col">mit 10 kWp</th></tr></thead>
+        <tbody>
+          {ertrag.map(([richtung, w]) => <tr><th scope="row">{richtung}</th><td>{zahl(w)} kWh</td><td>rund {zahl(Math.round(w / 10) * 100)} kWh</td></tr>)}
+        </tbody>
+      </table>
+      <p class="danach">Eigene Berechnung mit PVGIS, ohne Schatten von Bäumen und Nachbarhäusern. Weitere Richtungen und Neigungen stehen im Artikel <a href="/wissen/pv-ertrag-region-stuttgart/">Solarertrag in der Region Stuttgart</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap schmal">
+      <h2>Welche Förderung es in Esslingen gibt</h2>
+      <p>Einen eigenen Zuschuss der Stadt für Solaranlagen haben wir nicht gefunden. Diese Vorteile kannst du trotzdem nutzen:</p>
+      <ul>
+        <li><a href="/foerderung/nullsteuersatz-photovoltaik/">Keine Mehrwertsteuer</a> auf Solaranlage und Speicher am Wohnhaus</li>
+        <li><a href="/foerderung/lbank-wohnen-mit-zukunft-photovoltaik/">Günstiger Kredit der L-Bank</a>, wenn du selbst im Haus wohnst</li>
+        <li><a href="/wissen/eeg-2027-einspeiseverguetung/">Einspeisevergütung</a> für den Strom, den du nicht selbst brauchst</li>
+      </ul>
+      <p>Für eine neue Wärmepumpe gibt es die <a href="/foerderung/kfw-458-heizungsfoerderung/">Heizungsförderung der KfW</a>. Den Kredit und die Heizungsförderung beantragst du, bevor die Arbeiten beginnen.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap schmal">
+      <h2>Kostenlose Beratung in Esslingen</h2>
+      <p>Die Klimaschutzagentur des Landkreises berät zusammen mit der Verbraucherzentrale kostenlos zu Solarenergie, Heizung und Sanierung. Ein Termin dauert 45 Minuten und findet in der Kandlerstraße 1/1 statt. Eine ausführliche Beratung bei dir zu Hause kostet höchstens 50 Euro. Anmelden kannst du dich <a href="https://ksa-es.de/privatpersonen/" target="_blank" rel="noopener">auf der Seite der Agentur</a>.</p>
+      <p>Die Stadt erstellt Eigentümern außerdem kostenlos einen <a href="https://www.esslingen.de/mobilitaet-und-klimaschutz/klima-und-umwelt" target="_blank" rel="noopener">Energiesteckbrief</a>. Er schätzt, wie viel Wärme dein Haus braucht und was eine Sanierung sparen könnte.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap schmal">
+      <h2>Klimaanlage in Esslingen</h2>
+      <p>Wir planen fest eingebaute Split-Geräte für Haus, Wohnung oder Büro. Was ein Gerät kostet, wie laut es sein darf und wer zustimmen muss, steht auf der Seite zur <a href="/klima/">Klimaanlage</a>.</p>
+      <p>Hast du schon eine Solaranlage oder willst beides, hilft dir die Seite <a href="/solar-und-klima/">Solar und Klima</a> weiter.</p>
+    </div>
+  </section>
+</Leistung>

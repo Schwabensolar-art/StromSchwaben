@@ -59,7 +59,7 @@ Bei Südausrichtung und 35 Grad Dachneigung kommen wir auf diese Werte:
 
 Die vier Orte liegen nur rund zwei Prozent auseinander. Für die Planung spielt der genaue Ort in der Region also eine kleinere Rolle als das eigene Dach.
 
-**Beispiel:** Eine Anlage mit 10 kWp auf einem Süddach in Filderstadt erzeugt im Mittel rund **11.500 kWh im Jahr**. Was die Stadt dazu an Zuschuss zahlt, steht auf der Seite [Solaranlage und Klimaanlage in Filderstadt](/filderstadt/). Für die Landeshauptstadt gibt es die Seite [Solaranlage und Klimaanlage in Stuttgart](/stuttgart/).
+**Beispiel:** Eine Anlage mit 10 kWp auf einem Süddach in Filderstadt erzeugt im Mittel rund **11.500 kWh im Jahr**. Was die Stadt dazu an Zuschuss zahlt, steht auf der Seite [Solaranlage und Klimaanlage in Filderstadt](/filderstadt/). Eigene Seiten gibt es auch für [Stuttgart](/stuttgart/) und [Esslingen](/esslingen/).
 
 ## Welche Rolle Ausrichtung und Neigung spielen
 

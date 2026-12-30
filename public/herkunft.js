@@ -51,7 +51,7 @@
   function mitgeben(e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.host !== location.host || a.pathname === location.pathname) return;
-    if (['/solar/', '/klima/', '/solar-und-klima/', '/filderstadt/', '/stuttgart/'].indexOf(a.pathname) > -1) {
+    if (['/solar/', '/klima/', '/solar-und-klima/', '/filderstadt/', '/stuttgart/', '/esslingen/'].indexOf(a.pathname) > -1) {
       if (q !== 'Nicht erkennbar') a.search = '?quelle=' + encodeURIComponent(q);
       return;
     }
