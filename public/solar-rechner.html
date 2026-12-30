@@ -791,7 +791,7 @@ body{padding-bottom:80px}
 
         <div class="wz-result-grid">
           <div class="wz-result-item"><div class="wz-result-val" id="res-ertrag">–</div><div class="wz-result-label">Jahresertrag <i class="rc-info" data-tip="Geschätzte Strommenge die eure Anlage pro Jahr erzeugt, basierend auf Ausrichtung, Neigung und Modulanzahl.">i</i></div></div>
-          <div class="wz-result-item"><div class="wz-result-val" id="res-ersparnis">–</div><div class="wz-result-label">Jahresersparnis <i class="rc-info" data-tip="Summe aus eingesparten Stromkosten (Eigenverbrauch × Strompreis) und Einspeisevergütung (Einspeisung × 7,78 ct/kWh).">i</i></div></div>
+          <div class="wz-result-item"><div class="wz-result-val" id="res-ersparnis">–</div><div class="wz-result-label">Jahresersparnis <i class="rc-info" data-tip="Summe aus eingesparten Stromkosten (Eigenverbrauch × Strompreis) und Einspeisevergütung (Einspeisung × 7,00 ct/kWh).">i</i></div></div>
           <div class="wz-result-item"><div class="wz-result-val" id="res-amort">–</div><div class="wz-result-label">Amortisation <i class="rc-info" data-tip="Geschätzte Zeit bis die Anlage ihre Investitionskosten zurückgezahlt hat. Typisch 7–12 Jahre.">i</i></div></div>
           <div class="wz-result-item"><div class="wz-result-val" id="res-autarkie">–</div><div class="wz-result-label">Autarkiegrad <i class="rc-info" data-tip="Anteil deines Jahresstrombedarfs der durch Solar gedeckt wird. 100% in der Praxis selten erreichbar.">i</i></div></div>
         </div>
@@ -828,7 +828,7 @@ body{padding-bottom:80px}
     <p class="sec-label">Wie der Rechner funktioniert</p>
     <h2 class="sec-title">Was hinter den Zahlen steckt.</h2>
     <div style="max-width:720px;margin-top:24px">
-      <p style="font-size:0.9375rem;color:var(--text);line-height:1.8;text-align:justify;margin-bottom:16px">Jedes platzierte Modul hat eine Leistung von 0,44 kWp, das entspricht modernen Modulen wie sie 2026 üblich verbaut werden. Der Jahresertrag pro kWp hängt von Ausrichtung und Neigung ab: Süd mit optimaler Neigung erzielt in Süddeutschland rund 1.050 kWh pro kWp, Ost- oder Westausrichtung etwa 85 Prozent davon, Nordausrichtung deutlich weniger. Die Eigenverbrauchsquote schätzen wir auf Basis typischer Haushalte: etwa 30 Prozent ohne Speicher, 65 bis 70 Prozent mit Speicher. Die Einspeisevergütung ist mit 7,78 Cent pro Kilowattstunde angesetzt (Stand Februar 2026). Mehr zur möglichen Entwicklung der Förderung liest du in unserem <a href="/wissen/eeg-2027-einspeiseverguetung/" style="color:var(--text);text-decoration:underline">Artikel zur EEG-Reform 2027</a>, mehr zur Speicherfrage im <a href="photovoltaik-speicher-lohnt-sich.html" style="color:var(--text);text-decoration:underline">Artikel zum Batteriespeicher</a>.</p>
+      <p style="font-size:0.9375rem;color:var(--text);line-height:1.8;text-align:justify;margin-bottom:16px">Jedes platzierte Modul hat eine Leistung von 0,44 kWp, das entspricht modernen Modulen wie sie 2026 üblich verbaut werden. Der Jahresertrag pro kWp hängt von Ausrichtung und Neigung ab: Süd mit optimaler Neigung erzielt in Süddeutschland rund 1.050 kWh pro kWp, Ost- oder Westausrichtung etwa 85 Prozent davon, Nordausrichtung deutlich weniger. Die Eigenverbrauchsquote schätzen wir auf Basis typischer Haushalte: etwa 30 Prozent ohne Speicher, 65 bis 70 Prozent mit Speicher. Die Einspeisevergütung ist mit 7 Cent pro Kilowattstunde angesetzt. Das ist der Startwert für neue Dachanlagen unter 20 kW ab Januar 2027, ausgezahlt wird er erst nach Genehmigung durch die EU-Kommission. Für größere Anlagen gelten andere Regeln. Mehr dazu liest du in unserem <a href="/wissen/eeg-2027-einspeiseverguetung/" style="color:var(--text);text-decoration:underline">Artikel zum EEG 2027</a>, mehr zur Speicherfrage im <a href="photovoltaik-speicher-lohnt-sich.html" style="color:var(--text);text-decoration:underline">Artikel zum Batteriespeicher</a>.</p>
     </div>
 
     <div style="max-width:720px;margin-top:40px">
@@ -936,7 +936,7 @@ const MODUL_HOEHE = 1.8;
 const MODUL_KWP = 0.44;
 const ERTRAG_PRO_KWP = { sued: 1050, ost: 900, west: 900, nord: 700, flach: 950 };
 const NEIGUNG_FAKTOR = { flach: 0.92, normal: 1.0, steil: 0.96 };
-const EINSPEISEVERGUETUNG = 7.78;
+const EINSPEISEVERGUETUNG = 7.0;
 
 let dach = {
   A: { aktiv: true, richtung: 'sued', neigung: 'normal', breite: 8, laenge: 6, cols: 0, rows: 0, cells: [] },

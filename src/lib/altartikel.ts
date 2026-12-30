@@ -6,7 +6,7 @@ export const ALTARTIKEL = [
   { url: '/photovoltaik-im-winter.html', titel: 'Photovoltaik im Winter: Was deine Anlage wirklich leistet', datum: '2026-10-23', kategorie: 'Photovoltaik & Speicher' },
   { url: '/pv-angebot-pruefen.html', titel: 'PV-Angebot prüfen: Darauf kommt es vor der Unterschrift an', datum: '2026-10-18', kategorie: 'Photovoltaik & Speicher' },
   { url: '/stromspeicher-netzstrom-laden-mispel.html', titel: 'Stromspeicher mit Netzstrom laden: Was MiSpeL ändert', datum: '2026-10-06', kategorie: 'Politik & Recht' },
-  { url: '/pv-anlage-2026-inbetriebnahme-einspeiseverguetung.html', titel: 'PV-Anlage noch 2026 in Betrieb nehmen: Lohnt der Endspurt?', datum: '2026-09-21', kategorie: 'Photovoltaik & Speicher' },
+  { url: '/pv-anlage-2026-inbetriebnahme-einspeiseverguetung.html', titel: 'PV-Anlage 2026 oder 2027 in Betrieb: Was der Stichtag bedeutet', datum: '2026-09-21', kategorie: 'Photovoltaik & Speicher' },
   { url: '/klimaanlagen-deutschland-trend-2026.html', titel: 'Klimaanlagen in Deutschland: Kommt der Boom wirklich?', datum: '2026-09-09', kategorie: 'Heizung & Wärmepumpe' },
   { url: '/prosumer-aufschlag-netzentgelte-2029.html', titel: 'Prosumer-Aufschlag ab 2029: Das kommt auf PV-Besitzer zu', datum: '2026-08-22', kategorie: 'Politik & Recht' },
   { url: '/wallbox-solaranlage-e-auto-laden.html', titel: 'Wallbox und Solaranlage: E-Auto mit Sonnenstrom laden', datum: '2026-08-01', kategorie: 'E-Mobilität' },
