@@ -166,6 +166,9 @@ footer.site{background:var(--black);color:rgba(255,255,255,.6);padding:40px 0 28
 }
 /* Mittlere Breiten: Kopfzeile kürzen, damit der Kontakt-Knopf sichtbar bleibt */
 @media(max-width:900px){
+  .ftable thead{display:none}
+  .ftable tr{display:block;border-bottom:1px solid var(--border);padding:12px 0}
+  .ftable td{display:block;border:0;padding:3px 0}
   .nav{gap:16px}.nav ul{gap:16px}
   .nav ul li:nth-child(-n+2){display:none}
 }
@@ -176,9 +179,6 @@ footer.site{background:var(--black);color:rgba(255,255,255,.6);padding:40px 0 28
   .hero{padding:40px 0 32px}
   .sec{padding:40px 0}
   .lex-list a{grid-template-columns:1fr;gap:2px}
-  .ftable thead{display:none}
-  .ftable tr{display:block;border-bottom:1px solid var(--border);padding:12px 0}
-  .ftable td{display:block;border:0;padding:3px 0}
   .foot{grid-template-columns:1fr}
 }
 

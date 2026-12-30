@@ -1,0 +1,130 @@
+---
+import Leistung from '../../layouts/Leistung.astro';
+
+const titel = 'Solaranlage und Klimaanlage in Stuttgart';
+const beschreibung = 'Solar und Klima in Stuttgart: Zuschuss der Stadt für Gerüst, Elektrik und Speicher, Erträge für dein Dach, Anmeldung bei Stuttgart Netze und Beratung.';
+
+const fragen: { f: string; a: string }[] = [
+  {
+    f: 'Gibt es 2027 noch Geld aus der Solaroffensive?',
+    a: '<p>Die Mittel für 2026 waren im August ausgeschöpft. Das Energieberatungszentrum Stuttgart schreibt, dass Anträge trotzdem angenommen und bewilligt werden und sich nur die Auszahlung auf 2027 verschiebt. Sicher ist der Zuschuss erst mit dem Bewilligungsbescheid. Frag vor dem Auftrag bei der Stadt nach dem aktuellen Stand.</p>',
+  },
+  {
+    f: 'Wann muss ich den Zuschuss beantragen?',
+    a: '<p>Bevor du jemanden beauftragst. Der Antrag läuft online über die Stadt, und die Angebote der Fachfirmen müssen dabei sein. Nach der Bewilligung hast du ein Jahr Zeit, um die Anlage zu bauen und die Auszahlung zu beantragen.</p>',
+  },
+  {
+    f: 'Was muss im Angebot stehen, damit es den vollen Zuschuss gibt?',
+    a: '<p>Gerüst, Elektrik, Statik und die anderen geförderten Arbeiten müssen mit eigenen Preisen aufgeführt sein. Fehlen die Einzelpreise, gibt es laut Stadt deutlich weniger. Ein reiner Komplettpreis reicht also nicht.</p>',
+  },
+  {
+    f: 'Gibt es den Zuschuss auch bei Solarpflicht?',
+    a: '<p>Für die Anlage selbst nur für den Teil, der über die Pflicht hinausgeht. Der Zuschuss für den Speicher bleibt davon unberührt. Wann die Solarpflicht gilt, steht auf der Seite zur <a href="/solar/">Solaranlage</a>.</p>',
+  },
+  {
+    f: 'Wer ist in Stuttgart der Netzbetreiber?',
+    a: '<p>Das Stromnetz betreibt Stuttgart Netze. Seit dem 26. Oktober 2026 wird eine neue Solaranlage dort über ein digitales Kundenportal angemeldet. Außerdem brauchst du einen Zweirichtungszähler, der auch den eingespeisten Strom misst. Wie es danach weitergeht, steht im Ratgeber <a href="/wissen/solaranlage-einbau-ablauf-anmeldung/">Solaranlage einbauen</a>.</p>',
+  },
+  {
+    f: 'Fördert die Stadt auch Klimaanlagen?',
+    a: '<p>Zum Kühlen nicht. Ein Split-Gerät ist aber technisch eine Luft-Luft-Wärmepumpe. Ersetzt es deine alte Heizung, kann das <a href="/foerderung/stuttgart-heizungsfoerderung/">Heizungsprogramm der Stadt</a> infrage kommen. Das Gerät muss dafür auf der Liste des BAFA stehen und einen SCOP von mindestens 4,0 haben. Läuft die Gasheizung nebenher weiter, gibt es nichts.</p>',
+  },
+];
+
+const quellen = [
+  { herausgeber: 'Landeshauptstadt Stuttgart', titel: 'Solaroffensive: Förderung, Antrag und häufige Fragen', url: 'https://www.stuttgart.de/solaroffensive' },
+  { herausgeber: 'Landeshauptstadt Stuttgart', titel: 'Förderrichtlinie Solaroffensive (Fassung vom 1. Mai 2026)', url: 'https://www.stuttgart.de/medien/ibs/foerderrichtlinie_solaroffensive_gueltig_ab_01.05_2026.pdf' },
+  { herausgeber: 'Landeshauptstadt Stuttgart', titel: 'Förderrichtlinie Heizungsprogramm (gültig ab 1. Mai 2026)', url: 'https://www.stuttgart.de/medien/ibs/foerderrichtlinie_heizungsprogramm_gueltig_ab_01.05.26.pdf.pdf' },
+  { herausgeber: 'Energieberatungszentrum Stuttgart', titel: 'Aktuelle Infos zu den Stuttgarter Förderprogrammen', url: 'https://ebz-stuttgart.de/aktuelles/aktuelle-infos-zu-den-stuttgarter-foerderprogrammen/' },
+  { herausgeber: 'Energieberatungszentrum Stuttgart', titel: 'Schritt für Schritt zur PV-Anlage', url: 'https://ebz-stuttgart.de/schritt-fuer-schritt-zur-pv-anlage/' },
+  { herausgeber: 'Stuttgart Netze', titel: 'Photovoltaik in Stuttgart: Anlagen anmelden', url: 'https://www.stuttgart-netze.de/energie-einspeisen/ihre-anlage/photovoltaik/' },
+  { herausgeber: 'Europäische Kommission (JRC)', titel: 'PVGIS 5.3, eigene Berechnung vom 18. November 2026', url: 'https://re.jrc.ec.europa.eu/pvg_tools/de/' },
+];
+
+// PVGIS für Stuttgart bei 35 Grad (siehe Ratgeber pv-ertrag-region-stuttgart), kWh pro kWp und Jahr
+const ertrag: [string, number][] = [['Süd', 1126], ['West', 881]];
+const zahl = (n: number) => n.toLocaleString('de-DE', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+---
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir sitzen in Filderstadt, direkt nebenan, und planen in ganz Stuttgart. Den Einbau übernimmt unser Partnerbetrieb Celaris aus Karlsruhe."
+  punkte={[
+    ['Kurzer Weg.', 'Filderstadt grenzt an Stuttgart. Wir schauen uns dein Haus vor Ort an.'],
+    ['Direkter Kontakt.', 'Du sprichst mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn sich eine Anlage für dich nicht lohnt, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Einbau von Photovoltaik- und Klimaanlagen"
+  gebiet={['Stuttgart']}
+  formular={{
+    formular: 'Ortsseite Stuttgart', betreff: 'Anfrage über die Seite Stuttgart', ort: 'Stuttgart',
+    frage: { name: 'stand', text: 'Wo stehst du gerade?', optionen: ['Ich bin noch ganz am Anfang', 'Ich plane konkret', 'Ich habe schon ein Angebot', 'Es geht um Halle, Büro oder Praxis'] },
+  }}
+  fragenTitel="Häufige Fragen aus Stuttgart"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
+  <section class="sec">
+    <div class="wrap">
+      <h2>Was die Stadt dazugibt</h2>
+      <p class="danach">Stuttgart fördert mit der Solaroffensive die Arbeiten rund um die Solaranlage und den Speicher. Module, Wechselrichter und Montagesystem zahlst du selbst.</p>
+      <div class="arten zwei">
+        <div>
+          <h3>Arbeiten rund um die Anlage</h3>
+          <p>Die Hälfte der Nettokosten, höchstens 300 Euro pro kWp. Dazu zählen Gerüst, Zählerplatz und Elektrik, Statik und Blitzschutz.</p>
+          <p class="passt">Bei 10 kWp sind es höchstens 3.000 Euro.</p>
+        </div>
+        <div>
+          <h3>Stromspeicher</h3>
+          <p>100 Euro pro kWh, wenn der Speicher zusammen mit einer neuen Solaranlage kommt. Gefördert wird höchstens 1 kWh pro kWp.</p>
+          <p class="passt">Bei 10 kWp sind es höchstens 1.000 Euro.</p>
+        </div>
+        <div>
+          <h3>Gründach oder Fassade</h3>
+          <p>Für Anlagen über einem begrünten Dach oder an der Fassade steigt der Höchstsatz auf 400 Euro pro kWp.</p>
+          <p class="passt">Auch hier zahlt die Stadt höchstens die Hälfte der Nettokosten.</p>
+        </div>
+        <div>
+          <h3>Wärmepumpe</h3>
+          <p>300 Euro pro kW Heizleistung, wenn sie die alte Heizung in einem bestehenden Gebäude ersetzt.</p>
+          <p class="passt">Mit der KfW-Förderung zusammen höchstens 60 Prozent.</p>
+        </div>
+      </div>
+      <h3>Ein Beispiel</h3>
+      <p class="danach">Du planst 10 kWp mit 10 kWh Speicher. Gerüst und Elektrik kosten angenommen 4.000 Euro netto. Davon zahlt die Stadt die Hälfte, also 2.000 Euro, und für den Speicher weitere 1.000 Euro. Zusammen sind das 3.000 Euro.</p>
+      <p class="danach">Der Topf für 2026 war schon im August leer. Neue Anträge sind möglich, das Geld kommt dann frühestens 2027. Alle Bedingungen findest du in unserer <a href="/foerderung/stuttgart-solaroffensive/">Förder-Datenbank</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>Was dein Dach in Stuttgart bringt</h2>
+      <p class="danach">So viel Strom liefert eine Solaranlage im Jahr bei 35 Grad Dachneigung:</p>
+      <table class="tabelle">
+        <thead><tr><th scope="col">Dach zeigt nach</th><th scope="col">pro kWp</th><th scope="col">mit 10 kWp</th></tr></thead>
+        <tbody>
+          {ertrag.map(([richtung, w]) => <tr><th scope="row">{richtung}</th><td>{zahl(w)} kWh</td><td>rund {zahl(Math.round(w / 10) * 100)} kWh</td></tr>)}
+        </tbody>
+      </table>
+      <p class="danach">Eigene Berechnung mit PVGIS, ohne Schatten von Bäumen und Nachbarhäusern. Weitere Richtungen und Neigungen stehen im Artikel <a href="/wissen/pv-ertrag-region-stuttgart/">Solarertrag in der Region Stuttgart</a>.</p>
+      <p class="danach">Steht das Haus am Hang oder dicht am Nachbarn, kann Schatten den Ertrag spürbar senken. Deshalb schauen wir uns das Dach vor Ort an, bevor wir rechnen.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap schmal">
+      <h2>Kostenlose Beratung in Stuttgart</h2>
+      <p>Das Energieberatungszentrum Stuttgart berät Privatleute mit einem Haus oder einer Wohnung in der Stadt kostenlos zu Photovoltaik. Wenn du schon ein Angebot hast, kannst du dort prüfen lassen, ob es sich rechnet. Mehr dazu <a href="https://ebz-stuttgart.de/schritt-fuer-schritt-zur-pv-anlage/" target="_blank" rel="noopener">auf der Seite des Zentrums</a>.</p>
+      <p>In allen 23 Stadtbezirken helfen außerdem die <a href="https://solar-scouts.de/" target="_blank" rel="noopener">SolarScouts</a>. Das sind Ehrenamtliche mit eigener Anlage, die unabhängig von Anbietern beraten. Unser Angebot kannst du ihnen gern zeigen.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap schmal">
+      <h2>Klimaanlage in Stuttgart</h2>
+      <p>Wir planen fest eingebaute Split-Geräte für Haus, Wohnung oder Büro. In einer Eigentumswohnung brauchst du für das Außengerät die Zustimmung der Eigentümergemeinschaft, zur Miete die des Vermieters. Was ein Gerät kostet und wie laut es sein darf, steht auf der Seite zur <a href="/klima/">Klimaanlage</a>.</p>
+      <p>Hast du schon eine Solaranlage oder willst beides, hilft dir die Seite <a href="/solar-und-klima/">Solar und Klima</a> weiter.</p>
+    </div>
+  </section>
+</Leistung>
