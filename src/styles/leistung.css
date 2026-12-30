@@ -1,0 +1,51 @@
+/* Leistungsseiten (/klima/, /solar/), eingebunden über layouts/Leistung.astro */
+.leistung .sec h2:not(.box-title){font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:20px}
+.leistung .kopf{padding:48px 0;background:var(--bg);border-bottom:1px solid var(--border)}
+.leistung .kopf-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-rows:auto 1fr;gap:24px 56px}
+.leistung .kopf-raster .anfrage-form{grid-column:2;grid-row:1/3}
+.leistung .kopf h1{font-size:clamp(1.55rem,3.8vw,2.7rem);font-weight:700;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
+.leistung .kopf-text p{margin-top:14px;font-size:1.05rem;line-height:1.6;color:#444;max-width:500px}
+.leistung .kopf-punkte{list-style:none;max-width:500px;border-top:1px solid var(--border)}
+.leistung .kopf-punkte li{padding:12px 0;border-bottom:1px solid var(--border);font-size:.92rem;color:#444}
+.leistung .kopf-punkte strong{color:var(--black)}
+.leistung .arten{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.leistung .arten>div{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.leistung .arten h3,.leistung .ablauf h3{font-size:1.06rem;font-weight:700;letter-spacing:-.015em}
+.leistung .arten p{margin-top:8px;font-size:.92rem;color:#444}
+.leistung .arten .passt{margin-top:auto;padding-top:14px;font-weight:600;color:var(--black)}
+.leistung .danach{margin-top:20px;color:#444;max-width:var(--read)}
+.leistung .ablauf{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;counter-reset:s}
+.leistung .ablauf li{counter-increment:s}
+.leistung .ablauf li::before{content:counter(s);display:block;font-size:1.5rem;font-weight:700;letter-spacing:-.03em;margin-bottom:6px}
+.leistung .ablauf p{margin-top:6px;font-size:.92rem;color:#444}
+.leistung .schmal{max-width:calc(var(--read) + 2*var(--pad))}
+.leistung .schmal>p:not(.disclaimer){margin-top:12px;color:#333}
+.leistung .schmal>p a,.leistung .antwort a{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+.leistung summary h3{font-size:1rem;font-weight:650}
+@media(max-width:960px){
+  .leistung .kopf-raster{grid-template-columns:minmax(0,1fr)}
+  .leistung .kopf-raster .anfrage-form{grid-column:1;grid-row:auto}
+  .leistung .arten{grid-template-columns:1fr}
+  .leistung .ablauf{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .leistung .kopf{padding:18px 0 32px}
+  .leistung .kopf-raster{gap:16px}
+  .leistung .kopf-text p{margin-top:8px;font-size:.92rem;line-height:1.5}
+  .leistung .ablauf{grid-template-columns:1fr}
+}
+.leistung .zwei{grid-template-columns:1fr 1fr}
+.leistung .tabelle{width:100%;max-width:var(--read);border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}
+.leistung .tabelle th,.leistung .tabelle td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--border)}
+.leistung .tabelle thead th{font-size:.8rem;color:var(--muted);font-weight:600;vertical-align:bottom}
+.leistung .tabelle tbody th{font-weight:600}
+.leistung .tabelle td,.leistung .tabelle thead th+th{text-align:right}
+.leistung .tabelle tr>:last-child{padding-right:0}
+.leistung .danach a{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
+.leistung .danach .btn{text-decoration:none}
+.leistung .bilder{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.leistung .bilder img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);display:block}
+.leistung .bilder figcaption{margin-top:10px;font-size:.92rem;color:#444}
+.leistung .bilder strong{display:block;color:var(--black)}
+@media(max-width:960px){.leistung .zwei{grid-template-columns:1fr}}
+@media(max-width:640px){.leistung .bilder{grid-template-columns:1fr}}

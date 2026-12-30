@@ -1,11 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Quellen from '../../components/Quellen.astro';
-import AnfrageFormular from '../../components/AnfrageFormular.astro';
+import Leistung from '../../layouts/Leistung.astro';
 
 const titel = 'Klimaanlage im Raum Stuttgart, Esslingen und Karlsruhe';
 const beschreibung = 'Split-Klimaanlage für Haus, Wohnung oder Büro: Wir planen passend zu deinen Räumen. Dazu Antworten zu Kosten, Lautstärke, Heizen und Förderung.';
-const site = Astro.site!;
 
 const fragen: { f: string; a: string }[] = [
   {
@@ -45,8 +42,6 @@ const fragen: { f: string; a: string }[] = [
     a: '<p>Die meisten Geräte laufen heute mit R32. Ab 2029 dürfen neue Split-Klimageräte damit in der EU nicht mehr verkauft werden. Bereits eingebaute Anlagen dürfen weiterlaufen. Erste Modelle nutzen Propan (R290), das dem Klima kaum schadet.</p>',
   },
 ];
-const alsText = (h: string) => h.replace(/<\/p><p>/g, ' ').replace(/<[^>]+>/g, '');
-
 const quellen = [
   { herausgeber: 'Verbraucherzentrale', titel: 'Klimaanlage installieren: Was ist zu beachten?', url: 'https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/klimaanlage-was-ist-bei-kauf-und-installation-zu-beachten-10525' },
   { herausgeber: 'Stiftung Warentest', titel: 'Klimageräte im Test', url: 'https://www.test.de/Klimageraete-im-Test-4722766-5750893/' },
@@ -56,36 +51,26 @@ const quellen = [
   { herausgeber: 'Bundesministerium der Justiz', titel: '§ 20 Wohnungseigentumsgesetz', url: 'https://www.gesetze-im-internet.de/woeigg/__20.html' },
   { herausgeber: 'Bundesministerium der Justiz', titel: '§ 35a Einkommensteuergesetz', url: 'https://www.gesetze-im-internet.de/estg/__35a.html' },
 ];
-
-const jsonLd = [
-  {
-    '@context': 'https://schema.org', '@type': 'Service', name: titel, serviceType: 'Planung und Einbau von Klimaanlagen',
-    description: beschreibung, url: new URL('/klima/', site).href,
-    provider: { '@type': 'LocalBusiness', '@id': 'https://stromschwaben.de/#unternehmen', name: 'StromSchwaben', url: 'https://stromschwaben.de/', telephone: '+49 711 35872858' },
-    areaServed: ['Stuttgart', 'Esslingen', 'Karlsruhe', 'Filderstadt'],
-  },
-  {
-    '@context': 'https://schema.org', '@type': 'FAQPage',
-    mainEntity: fragen.map(({ f, a }) => ({ '@type': 'Question', name: f, acceptedAnswer: { '@type': 'Answer', text: alsText(a) } })),
-  },
-];
 ---
-<Base title={titel} description={beschreibung} bereich="leistung" jsonLd={jsonLd}>
-  <section class="kopf">
-    <div class="wrap kopf-raster">
-      <div class="kopf-text">
-        <h1>{titel}</h1>
-        <p>Wir planen die Anlage passend zu deinen Räumen. Den Einbau übernimmt unser Partnerbetrieb Celaris aus Karlsruhe.</p>
-      </div>
-      <AnfrageFormular formular="Klima-Seite" vorauswahl="Klima" betreff="Anfrage über die Klima-Seite" />
-      <ul class="kopf-punkte">
-        <li><strong>Herstellerneutral.</strong> Wir schauen erst auf deine Räume und dann auf die Geräte.</li>
-        <li><strong>Direkter Kontakt.</strong> Du sprichst mit Anton oder Manuel.</li>
-        <li><strong>Ehrliche Einschätzung.</strong> Wenn dir ein Sonnenschutz mehr bringt als eine Klimaanlage, sagen wir dir das.</li>
-      </ul>
-    </div>
-  </section>
-
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir planen die Anlage passend zu deinen Räumen. Den Einbau übernimmt unser Partnerbetrieb Celaris aus Karlsruhe."
+  punkte={[
+    ['Herstellerneutral.', 'Wir schauen erst auf deine Räume und dann auf die Geräte.'],
+    ['Direkter Kontakt.', 'Du sprichst mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn dir ein Sonnenschutz mehr bringt als eine Klimaanlage, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Einbau von Klimaanlagen"
+  formular={{
+    formular: 'Klima-Seite', betreff: 'Anfrage über die Klima-Seite', vorauswahl: 'Klima',
+    frage: { name: 'raeume', text: 'Was soll gekühlt werden?', optionen: ['Ein Raum', 'Zwei bis drei Räume', 'Vier Räume oder mehr', 'Büro, Praxis oder Laden', 'Weiß ich noch nicht'] },
+  }}
+  fragenTitel="Häufige Fragen zur Klimaanlage"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
   <section class="sec">
     <div class="wrap">
       <h2>Welches Klimagerät passt zu dir?</h2>
@@ -130,56 +115,4 @@ const jsonLd = [
       <p>Mehr dazu: <a href="/klimaanlage-lohnt-sich-2026.html">Lohnt sich eine Klimaanlage?</a> und <a href="/photovoltaik-speicher-lohnt-sich.html">Lohnt sich ein Batteriespeicher?</a></p>
     </div>
   </section>
-
-  <section class="sec sec-alt">
-    <div class="wrap schmal">
-      <h2>Häufige Fragen zur Klimaanlage</h2>
-      {fragen.map(({ f, a }) => (
-        <details class="faq">
-          <summary><h3>{f}</h3></summary>
-          <div class="antwort" set:html={a} />
-        </details>
-      ))}
-      <Quellen quellen={quellen} />
-      <p class="disclaimer">Stand: 30. Dezember 2026. Keine Rechts- oder Steuerberatung.</p>
-    </div>
-  </section>
-</Base>
-
-<style>
-  h2{font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:700;letter-spacing:-.03em;line-height:1.2;margin-bottom:20px}
-  .kopf{padding:48px 0;background:var(--bg);border-bottom:1px solid var(--border)}
-  .kopf-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);grid-template-rows:auto 1fr;gap:24px 56px}
-  .kopf-raster :global(.anfrage-form){grid-column:2;grid-row:1/3}
-  .kopf h1{font-size:clamp(1.55rem,3.8vw,2.7rem);font-weight:700;letter-spacing:-.035em;line-height:1.12;text-wrap:balance}
-  .kopf-text p{margin-top:14px;font-size:1.05rem;line-height:1.6;color:#444;max-width:500px}
-  .kopf-punkte{list-style:none;max-width:500px;border-top:1px solid var(--border)}
-  .kopf-punkte li{padding:12px 0;border-bottom:1px solid var(--border);font-size:.92rem;color:#444}
-  .kopf-punkte strong{color:var(--black)}
-  .arten{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .arten>div{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--radius);padding:22px}
-  .arten h3,.ablauf h3{font-size:1.06rem;font-weight:700;letter-spacing:-.015em}
-  .arten p{margin-top:8px;font-size:.92rem;color:#444}
-  .arten .passt{margin-top:auto;padding-top:14px;font-weight:600;color:var(--black)}
-  .danach{margin-top:20px;color:#444;max-width:var(--read)}
-  .ablauf{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;counter-reset:s}
-  .ablauf li{counter-increment:s}
-  .ablauf li::before{content:counter(s);display:block;font-size:1.5rem;font-weight:700;letter-spacing:-.03em;margin-bottom:6px}
-  .ablauf p{margin-top:6px;font-size:.92rem;color:#444}
-  .schmal{max-width:calc(var(--read) + 2*var(--pad))}
-  .schmal>p:not(.disclaimer){margin-top:12px;color:#333}
-  .schmal>p a,.antwort :global(a){text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:3px}
-  summary h3{font-size:1rem;font-weight:650}
-  @media(max-width:960px){
-    .kopf-raster{grid-template-columns:minmax(0,1fr)}
-    .kopf-raster :global(.anfrage-form){grid-column:1;grid-row:auto}
-    .arten{grid-template-columns:1fr}
-    .ablauf{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:640px){
-    .kopf{padding:18px 0 32px}
-    .kopf-raster{gap:16px}
-    .kopf-text p{margin-top:8px;font-size:.92rem;line-height:1.5}
-    .ablauf{grid-template-columns:1fr}
-  }
-</style>
+</Leistung>

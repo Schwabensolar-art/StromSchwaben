@@ -165,7 +165,7 @@ footer.site{background:var(--black);color:rgba(255,255,255,.6);padding:40px 0 28
   .foot{grid-template-columns:1fr 1fr}
 }
 /* Mittlere Breiten: Kopfzeile kürzen, damit der Kontakt-Knopf sichtbar bleibt */
-@media(max-width:800px){
+@media(max-width:900px){
   .nav{gap:16px}.nav ul{gap:16px}
   .nav ul li:nth-child(-n+2){display:none}
 }

@@ -51,7 +51,7 @@
   function mitgeben(e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.host !== location.host || a.pathname === location.pathname) return;
-    if (a.pathname === '/klima/') {
+    if (a.pathname === '/klima/' || a.pathname === '/solar/') {
       if (q !== 'Nicht erkennbar') a.search = '?quelle=' + encodeURIComponent(q);
       return;
     }

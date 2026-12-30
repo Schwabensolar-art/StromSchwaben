@@ -1,0 +1,143 @@
+---
+import Leistung from '../../layouts/Leistung.astro';
+
+const titel = 'Solaranlage im Raum Stuttgart, Esslingen und Karlsruhe';
+const beschreibung = 'Photovoltaik für Haus und Betrieb, geplant nach Dach und Verbrauch. Mit Erträgen für die Region und Antworten zu Kosten, Speicher, Einspeisung und Solarpflicht.';
+
+const fragen: { f: string; a: string }[] = [
+  {
+    f: 'Was kostet eine Solaranlage?',
+    a: '<p>Das hängt vor allem von der Größe ab, denn kleine Anlagen sind pro Kilowatt deutlich teurer. Die Verbraucherzentrale NRW hat 71 Angebote ausgewertet (Stand August 2026): Zwischen 6 und 8 kWp waren es im Schnitt rund 1.820 Euro pro kWp, zwischen 10 und 12 kWp rund 1.290 Euro. Sie betont, dass die Werte den Einfluss der Größe zeigen und keine Richtpreise sind.</p><p>Einen Preis nennen wir dir, sobald wir Dach, Zählerschrank und Verbrauch kennen. Worauf es beim Vergleichen ankommt, steht im Artikel <a href="/pv-angebot-pruefen.html">PV-Angebot prüfen</a>.</p>',
+  },
+  {
+    f: 'Bekomme ich noch eine Einspeisevergütung?',
+    a: '<p>Für neue Dachanlagen unter 20 kW sieht das EEG 2027 zum Start 7 Cent pro Kilowattstunde vor, fest für 20 Jahre. Ausgezahlt wird sie erst, wenn die EU-Kommission die Förderung genehmigt hat (Stand 30. Dezember 2026). Was das für deine Planung heißt, erklären wir im Artikel zum <a href="/wissen/eeg-2027-einspeiseverguetung/">EEG 2027</a>.</p>',
+  },
+  {
+    f: 'Ist mein Dach geeignet?',
+    a: '<p>Wichtig sind wenig Schatten und eine stabile, asbestfreie Eindeckung. Pro kWp brauchst du etwa fünf bis sieben Quadratmeter. Süddächer bringen am meisten, Ost und West funktionieren ebenfalls. Bei Denkmalschutz und in einer Eigentümergemeinschaft brauchst du vorher eine Zustimmung.</p>',
+  },
+  {
+    f: 'Muss ich in Baden-Württemberg eine Solaranlage bauen?',
+    a: '<p>Bei einem Neubau und bei einer grundlegenden Dachsanierung ja. Als grundlegend gilt sie, wenn die Eindeckung oder Abdichtung vollständig erneuert wird. Am einfachsten rechnest du mit 0,06 kWp pro Quadratmeter überbauter Grundfläche: Bei 100 Quadratmetern sind das 6 kWp.</p><p>Ausgenommen sind zum Beispiel Gebäude mit weniger als 50 Quadratmetern Nutzfläche. Ist die Anlage wirtschaftlich nicht zumutbar, kannst du bei der Baurechtsbehörde eine Befreiung beantragen.</p>',
+  },
+  {
+    f: 'Muss ich Steuern zahlen?',
+    a: '<p>Bei einer üblichen Anlage auf dem Wohnhaus fallen beim Kauf 0 Prozent Umsatzsteuer an, auch für Speicher und Montage. Die Einnahmen aus der Einspeisung sind bis 30 kWp je Wohneinheit von der Einkommensteuer befreit.</p>',
+  },
+  {
+    f: 'Gibt es Zuschüsse?',
+    a: '<p>Das hängt vom Wohnort ab. Stuttgart bezuschusst zum Beispiel Gerüst, Statik und Elektroinstallation mit höchstens 300 Euro pro kW bei Dachanlagen. Beantragt und bewilligt sein muss ein Zuschuss, bevor du den Vertrag unterschreibst. Was es sonst gibt, steht in unserer <a href="/foerderung/">Förder-Datenbank</a>.</p>',
+  },
+  {
+    f: 'Wie lange dauert es, bis die Anlage läuft?',
+    a: '<p>Die Montage selbst dauert zwei bis drei Tage. Mehr Zeit brauchen die Netzzusage, nach unserer Erfahrung ein bis vier Monate, und der Termin für den neuen Zähler. Deshalb melden wir die Anlage so früh wie möglich beim Netzbetreiber an.</p>',
+  },
+  {
+    f: 'Habe ich bei Stromausfall noch Strom?',
+    a: '<p>Nicht automatisch. Eine normale Anlage schaltet sich ab, wenn das Netz ausfällt. Manche Speicher bieten eine Notstromsteckdose für einzelne Geräte oder Ersatzstrom für das ganze Haus, meist gegen Aufpreis. Sag uns früh, ob dir das wichtig ist, denn davon hängt die Wahl der Geräte ab.</p>',
+  },
+];
+
+const quellen = [
+  { herausgeber: 'Europäische Kommission (JRC)', titel: 'PVGIS 5.3, eigene Berechnung vom 18. November 2026', url: 'https://re.jrc.ec.europa.eu/pvg_tools/de/' },
+  { herausgeber: 'Verbraucherzentrale', titel: 'Photovoltaik: Was bei der Planung einer Solaranlage wichtig ist', url: 'https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/photovoltaik-was-bei-der-planung-einer-solaranlage-wichtig-ist-5574' },
+  { herausgeber: 'Verbraucherzentrale', titel: 'Lohnen sich Batteriespeicher für Photovoltaik-Anlagen?', url: 'https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/lohnen-sich-batteriespeicher-fuer-photovoltaikanlagen-24589' },
+  { herausgeber: 'Verbraucherzentrale NRW', titel: 'Was kostet eine Photovoltaikanlage?', url: 'https://www.verbraucherzentrale.nrw/aktuelle-meldungen/energie/was-kostet-eine-photovoltaikanlage-49155' },
+  { herausgeber: 'Bundesgesetzblatt', titel: 'EEG 2027 (BGBl. 2026 I Nr. 426)', url: 'https://www.recht.bund.de/bgbl/1/2026/426/VO.html' },
+  { herausgeber: 'Landeshauptstadt Stuttgart', titel: 'Informationsblatt Photovoltaik-Pflicht (Stand September 2025)', url: 'https://www.stuttgart.de/medien/ibs/63-merkblatt-photovoltaikpflicht-stand-9.2025.pdf' },
+  { herausgeber: 'Land Baden-Württemberg', titel: 'Praxisleitfaden zu Photovoltaik-Pflicht', url: 'https://www.baden-wuerttemberg.de/de/service/presse/pressemitteilung/pid/praxisleitfaden-zu-photovoltaik-pflicht-veroeffentlicht-1' },
+  { herausgeber: 'Bundesministerium der Justiz', titel: '§ 12 Abs. 3 Umsatzsteuergesetz', url: 'https://www.gesetze-im-internet.de/ustg_1980/__12.html' },
+  { herausgeber: 'Bundesministerium der Justiz', titel: '§ 3 Nr. 72 Einkommensteuergesetz', url: 'https://www.gesetze-im-internet.de/estg/__3.html' },
+  { herausgeber: 'Landeshauptstadt Stuttgart', titel: 'Neue Förderregeln für Sanierung, Heizung und Solar', url: 'https://www.stuttgart.de/service/aktuelle-meldungen/2026/april/neue-foerderregeln-fuer-sanierung-heizung-und-solar-in-stuttgart' },
+];
+
+// PVGIS, Filderstadt, 30 Grad Neigung, kWh pro kWp und Jahr (siehe Ratgeber pv-ertrag-region-stuttgart)
+const ertrag: [string, number][] = [['Süd', 1142], ['Südost', 1082], ['Südwest', 1074], ['Ost', 924], ['West', 911], ['Nord', 643]];
+const zahl = (n: number) => n.toLocaleString('de-DE', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+---
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir planen die Anlage passend zu deinem Dach und deinem Verbrauch. Die Montage übernimmt unser Partnerbetrieb Celaris aus Karlsruhe."
+  punkte={[
+    ['Herstellerneutral.', 'Wir schauen erst auf dein Haus und dann auf die Module.'],
+    ['Direkter Kontakt.', 'Du sprichst mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn sich eine Anlage für dich nicht rechnet, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Montage von Photovoltaikanlagen"
+  formular={{
+    formular: 'Solar-Seite', betreff: 'Anfrage über die Solar-Seite', vorauswahl: 'Solar',
+    frage: { name: 'anliegen', text: 'Worum geht es?', optionen: ['Neue Solaranlage', 'Neue Solaranlage mit Speicher', 'Ich habe schon ein Angebot', 'Halle oder Betrieb', 'Dachmiete oder Contracting', 'Weiß ich noch nicht'] },
+  }}
+  fragenTitel="Häufige Fragen zur Solaranlage"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
+  <section class="sec">
+    <div class="wrap">
+      <h2>Was bringt dein Dach?</h2>
+      <table class="tabelle">
+        <thead><tr><th scope="col">Dach zeigt nach</th><th scope="col">pro kWp im Jahr</th><th scope="col">bei 10 kWp im Jahr</th></tr></thead>
+        <tbody>
+          {ertrag.map(([richtung, kwh]) => <tr><th scope="row">{richtung}</th><td>{zahl(kwh)} kWh</td><td>{zahl(kwh * 10)} kWh</td></tr>)}
+        </tbody>
+      </table>
+      <p class="danach">Eigene Berechnung mit PVGIS für Filderstadt, 30 Grad Dachneigung, ohne Schatten. Stuttgart, Esslingen und Karlsruhe liegen nur rund zwei Prozent auseinander. Alle Werte stehen im Artikel <a href="/wissen/pv-ertrag-region-stuttgart/">Solarertrag in der Region Stuttgart</a>.</p>
+      <p class="danach"><a class="btn" href="/solar-rechner.html">Eigenes Dach berechnen</a></p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>Mit Speicher oder ohne?</h2>
+      <div class="arten zwei">
+        <div>
+          <h3>Ohne Speicher</h3>
+          <p>Du nutzt den Strom, während er entsteht, und speist den Rest ein. Eine typische Anlage deckt so rund 25 bis 30 Prozent des Strombedarfs im Haus.</p>
+          <p class="passt">Passt, wenn tagsüber viel Strom gebraucht wird.</p>
+        </div>
+        <div>
+          <h3>Mit Speicher</h3>
+          <p>Der Strom vom Mittag reicht bis in den Abend, und die Deckung steigt auf bis zu 70 Prozent. Mit Einbau kosten Speicher ab 5 kWh laut Verbraucherzentrale etwa 300 bis 700 Euro pro Kilowattstunde.</p>
+          <p class="passt">Passt, wenn du vor allem abends und nachts Strom brauchst.</p>
+        </div>
+      </div>
+      <p class="danach">Ganz unabhängig vom Netz wirst du auch mit Speicher nicht, dafür liefert das Dach im Winter zu wenig. Wer Wallbox oder Wärmepumpe plant, sollte beides gleich mitrechnen: <a href="/wallbox-solaranlage-e-auto-laden.html">E-Auto mit Solarstrom laden</a> und <a href="/waermepumpe-solaranlage-kombinieren.html">Wärmepumpe mit Solaranlage</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Drei Dächer, drei Lösungen</h2>
+      <div class="bilder">
+        <figure>
+          <img src="/projekt-eigenheim-schraegdach.jpg" alt="Einfamilienhaus mit Solaranlage auf dem Ziegeldach" width="1473" height="1060" loading="lazy">
+          <figcaption><strong>Einfamilienhaus mit Satteldach</strong> Module und Halterung sind auf das Ziegeldach abgestimmt.</figcaption>
+        </figure>
+        <figure>
+          <img src="/projekt-eigenheim-flachdach.jpg" alt="Aufgeständerte Solarmodule auf dem Kiesdach eines Privathauses" width="1600" height="1200" loading="lazy">
+          <figcaption><strong>Privathaus mit Flachdach</strong> Die Module stehen schräg auf dem Kiesdach, ohne die Dachhaut zu durchbohren.</figcaption>
+        </figure>
+        <figure>
+          <img src="/projekt-gewerbehalle.jpg" alt="Solaranlage auf dem Trapezblechdach einer Gewerbehalle" width="1536" height="2048" loading="lazy">
+          <figcaption><strong>Gewerbehalle mit Blechdach</strong> Viel Fläche und hoher Verbrauch am Tag, darauf ist die Anlage ausgelegt.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>So läuft es ab</h2>
+      <ol class="ablauf">
+        <li><h3>Gespräch</h3><p>Wir kommen zu dir oder rufen an und schauen uns Dach, Haustechnik und Verbrauch an.</p></li>
+        <li><h3>Planung</h3><p>Du bekommst ein Angebot mit den Teilen, die zu deinem Haus passen. Währenddessen kümmern wir uns schon um die Netzzusage.</p></li>
+        <li><h3>Montage</h3><p>Die Celaris GmbH montiert Module, Wechselrichter und auf Wunsch den Speicher.</p></li>
+        <li><h3>Inbetriebnahme</h3><p>Der Zähler wird getauscht und die Anlage gemeldet. Danach erreichst du uns weiter direkt.</p></li>
+      </ol>
+      <p class="danach">Jeden Schritt mit Fristen und Zuständigkeiten findest du im Ratgeber <a href="/wissen/solaranlage-einbau-ablauf-anmeldung/">Solaranlage einbauen</a>.</p>
+    </div>
+  </section>
+</Leistung>

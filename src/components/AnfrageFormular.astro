@@ -1,11 +1,13 @@
 ---
-/** Anfrageformular für die Leistungsseiten (/klima/, später /solar/ und /solar-und-klima/). Höchstens fünf Pflichtfelder. */
+/** Anfrageformular für die Leistungsseiten (/klima/, /solar/). Höchstens fünf Pflichtfelder. */
 interface Props {
   formular: string;
   betreff: string;
   vorauswahl?: 'Solar' | 'Klima' | 'Beides';
+  /** Die eine Frage, die zur Seite passt */
+  frage: { name: string; text: string; optionen: string[] };
 }
-const { formular, betreff, vorauswahl } = Astro.props;
+const { formular, betreff, vorauswahl, frage } = Astro.props;
 ---
 <form class="anfrage-form" id="anfrage" action="https://formspree.io/f/meebkred" method="POST" aria-labelledby="anfrage-titel">
   <h2 id="anfrage-titel">Unverbindlich anfragen</h2>
@@ -23,14 +25,10 @@ const { formular, betreff, vorauswahl } = Astro.props;
   </div>
   <div class="feld"><label for="f-kontakt">Telefon oder E-Mail</label><input id="f-kontakt" type="text" name="kontakt" required></div>
   <div class="feld">
-    <label for="f-raeume">Was soll gekühlt werden?</label>
-    <select id="f-raeume" name="raeume" required>
+    <label for="f-frage">{frage.text}</label>
+    <select id="f-frage" name={frage.name} required>
       <option value="">Bitte wählen</option>
-      <option>Ein Raum</option>
-      <option>Zwei bis drei Räume</option>
-      <option>Vier Räume oder mehr</option>
-      <option>Büro, Praxis oder Laden</option>
-      <option>Weiß ich noch nicht</option>
+      {frage.optionen.map((o) => <option>{o}</option>)}
     </select>
   </div>
   <div class="feld"><label for="f-nachricht">Nachricht (optional)</label><textarea id="f-nachricht" name="nachricht" rows="2"></textarea></div>
