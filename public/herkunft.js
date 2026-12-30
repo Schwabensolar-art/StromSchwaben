@@ -35,22 +35,27 @@
     document.querySelectorAll('input[type="hidden"][name="' + feld + '"]').forEach(function (el) { el.value = wert; });
   }
 
-  if (start) {
+  var formular = document.querySelector('input[type="hidden"][name="quelle"]');
+
+  if (formular) {
     fuelle('quelle', q);
-    fuelle('seite', sauber(p.get('seite')) || (intern ? sauber(vonPfad) : 'Startseite'));
+    fuelle('seite', sauber(p.get('seite')) || (!start ? sauber(location.pathname) : intern ? sauber(vonPfad) : 'Startseite'));
     if (p.has('quelle') || p.has('seite')) {
       p.delete('quelle'); p.delete('seite');
       var rest = p.toString();
       history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
     }
-    return;
   }
 
-  /* Auf allen anderen Seiten: Herkunft erst beim Klick auf einen Kontakt-Link mitgeben */
+  /* Herkunft erst beim Klick auf einen Link zu einer anderen Seite mit Formular mitgeben */
   function mitgeben(e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.host !== location.host || a.hash !== '#kontakt') return;
-    if (a.pathname !== '/' && a.pathname !== '/index.html') return;
+    if (!a || a.host !== location.host || a.pathname === location.pathname) return;
+    if (a.pathname === '/klima/') {
+      if (q !== 'Nicht erkennbar') a.search = '?quelle=' + encodeURIComponent(q);
+      return;
+    }
+    if (start || a.hash !== '#kontakt' || (a.pathname !== '/' && a.pathname !== '/index.html')) return;
     a.search = '?quelle=' + encodeURIComponent(q) + '&seite=' + encodeURIComponent(location.pathname);
   }
   document.addEventListener('click', mitgeben, true);

@@ -8,10 +8,14 @@ interface Props {
   ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** 'leistung' für Angebotsseiten mit eigenem Formular (#anfrage), sonst Wissensbereich */
+  bereich?: 'wissen' | 'leistung';
 }
-const { title, description, aktiv, ogType = 'website', jsonLd = [], noindex = false } = Astro.props;
+const { title, description, aktiv, ogType = 'website', jsonLd = [], noindex = false, bereich = 'wissen' } = Astro.props;
+const leistung = bereich === 'leistung';
+const kontakt = leistung ? '#anfrage' : '/index.html#kontakt';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const fullTitle = `${title} | StromSchwaben Wissen`;
+const fullTitle = `${title} | StromSchwaben${leistung ? '' : ' Wissen'}`;
 const og = new URL('/og-image.png', Astro.site).href;
 const sub = [
   ['start', '/wissen/', 'Übersicht'],
@@ -60,20 +64,21 @@ const sub = [
           <li><a href="/index.html#über-uns">Über uns</a></li>
           <li><a href="/index.html#vorgehen">Vorgehen</a></li>
           <li><a href="/index.html#projekte">Projekte</a></li>
-          <li><a href="/wissen/" aria-current="page">Wissen</a></li>
+          <li><a href="/klima/" aria-current={Astro.url.pathname === '/klima/' ? 'page' : undefined}>Klima</a></li>
+          <li><a href="/wissen/" aria-current={leistung ? undefined : 'page'}>Wissen</a></li>
           <li><a href="/solar-rechner.html">Solar-Rechner</a></li>
         </ul>
       </nav>
-      <a href="/index.html#kontakt" class="nav-btn">Schreib uns</a>
+      <a href={kontakt} class="nav-btn">Schreib uns</a>
     </div>
-    <nav class="subnav" aria-label="Wissensbereich">
+    {!leistung && <nav class="subnav" aria-label="Wissensbereich">
       <div class="subnav-in">
         <span class="label">Wissen</span>
         {sub.map(([key, href, label]) => (
           <a href={href} aria-current={aktiv === key ? 'page' : undefined}>{label}</a>
         ))}
       </div>
-    </nav>
+    </nav>}
   </header>
 
   <main id="inhalt">
@@ -101,7 +106,8 @@ const sub = [
           <ul>
             <li><a href="/wissen/so-arbeiten-wir/">So arbeiten wir</a></li>
             <li><a href="/index.html">StromSchwaben</a></li>
-            <li><a href="/index.html#kontakt">Kontakt</a></li>
+            <li><a href="/klima/">Klimaanlagen</a></li>
+            <li><a href={kontakt}>Kontakt</a></li>
             <li><a href="/wissen/rss.xml">RSS-Feed</a></li>
           </ul>
         </div>
@@ -122,7 +128,7 @@ const sub = [
   </footer>
 <nav class="kontakt-leiste" aria-label="Kontakt">
   <a href="tel:+4971135872858">Anrufen</a>
-  <a href="/#kontakt" class="kl-anfrage">Anfrage</a>
+  <a href={leistung ? '#anfrage' : '/#kontakt'} class="kl-anfrage">Anfrage</a>
 </nav>
 </body>
 </html>

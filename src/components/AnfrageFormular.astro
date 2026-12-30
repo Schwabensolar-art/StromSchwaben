@@ -1,0 +1,73 @@
+---
+/** Anfrageformular für die Leistungsseiten (/klima/, später /solar/ und /solar-und-klima/). Höchstens fünf Pflichtfelder. */
+interface Props {
+  formular: string;
+  betreff: string;
+  vorauswahl?: 'Solar' | 'Klima' | 'Beides';
+}
+const { formular, betreff, vorauswahl } = Astro.props;
+---
+<form class="anfrage-form" id="anfrage" action="https://formspree.io/f/meebkred" method="POST" aria-labelledby="anfrage-titel">
+  <h2 id="anfrage-titel">Unverbindlich anfragen</h2>
+  <fieldset>
+    <legend>Wofür interessierst du dich?</legend>
+    <div class="wahl">
+      {['Solar', 'Klima', 'Beides'].map((w) => (
+        <label><input type="radio" name="interesse" value={w} required checked={w === vorauswahl}><span>{w}</span></label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="zeile">
+    <div class="feld"><label for="f-name">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
+    <div class="feld"><label for="f-ort">Ort</label><input id="f-ort" type="text" name="ort" placeholder="z.B. Filderstadt" required></div>
+  </div>
+  <div class="feld"><label for="f-kontakt">Telefon oder E-Mail</label><input id="f-kontakt" type="text" name="kontakt" required></div>
+  <div class="feld">
+    <label for="f-raeume">Was soll gekühlt werden?</label>
+    <select id="f-raeume" name="raeume" required>
+      <option value="">Bitte wählen</option>
+      <option>Ein Raum</option>
+      <option>Zwei bis drei Räume</option>
+      <option>Vier Räume oder mehr</option>
+      <option>Büro, Praxis oder Laden</option>
+      <option>Weiß ich noch nicht</option>
+    </select>
+  </div>
+  <div class="feld"><label for="f-nachricht">Nachricht (optional)</label><textarea id="f-nachricht" name="nachricht" rows="2"></textarea></div>
+  <input type="hidden" name="_subject" value={betreff}>
+  <input type="hidden" name="_replyto" value="info@stromschwaben.de">
+  <input type="hidden" name="formular" value={formular}>
+  <input type="hidden" name="quelle" value="Nicht erkennbar">
+  <input type="hidden" name="seite" value={Astro.url.pathname}>
+  <button type="submit">Anfrage abschicken</button>
+  <p class="klein">Wir melden uns innerhalb von 24 Stunden. Wie wir mit deinen Daten umgehen, steht im <a href="/datenschutz.html">Datenschutz</a>.</p>
+</form>
+
+<style>
+  .anfrage-form{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px;scroll-margin-top:76px;align-self:start}
+  h2{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+  fieldset{border:0;min-width:0;margin-bottom:12px}
+  legend,.feld label{display:block;font-size:.8rem;font-weight:600;color:#444;margin-bottom:5px;padding:0}
+  .wahl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .wahl label{position:relative;display:block;cursor:pointer}
+  .wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .wahl span{display:block;padding:10px 6px;border:1px solid var(--border);border-radius:8px;text-align:center;font-size:.9rem;font-weight:600}
+  .wahl input:hover+span{border-color:#888}
+  .wahl input:checked+span{background:var(--black);border-color:var(--black);color:var(--white)}
+  .wahl input:focus-visible+span{outline:2px solid var(--black);outline-offset:2px}
+  .zeile{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .feld{margin-bottom:12px;min-width:0}
+  .feld input,.feld select,.feld textarea{width:100%;padding:10px 12px;border:1px solid #c9c6be;border-radius:8px;font:inherit;font-size:1rem;line-height:1.3;color:var(--black);background:var(--white);resize:vertical}
+  .feld input:focus,.feld select:focus,.feld textarea:focus{outline:2px solid var(--black);outline-offset:0}
+  button{width:100%;padding:13px;background:var(--black);color:var(--white);border:0;border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+  button:hover{opacity:.85}
+  .klein{margin-top:10px;font-size:.78rem;line-height:1.5;color:var(--muted)}
+  .klein a{text-decoration:underline}
+  @media(max-width:640px){
+    .anfrage-form{padding:14px}
+    h2{font-size:1.05rem;margin-bottom:8px}
+    fieldset,.feld{margin-bottom:8px}
+    legend,.feld label{margin-bottom:3px}
+    .feld input,.feld select,.feld textarea{padding:8px 10px}
+  }
+</style>
