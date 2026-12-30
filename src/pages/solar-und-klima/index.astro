@@ -1,0 +1,119 @@
+---
+import Leistung from '../../layouts/Leistung.astro';
+
+const titel = 'Solar und Klima im Raum Stuttgart, Esslingen und Karlsruhe';
+const beschreibung = 'Solaranlage und Klimaanlage zusammen planen: wie viel Strom das Dach im Sommer liefert, wann ein Speicher hilft und was bei Steuer und Netzbetreiber gilt.';
+
+const fragen: { f: string; a: string }[] = [
+  {
+    f: 'Brauche ich einen Speicher, um abends zu kühlen?',
+    a: '<p>Nötig ist er nicht. Ohne Speicher kommt der Strom nach Sonnenuntergang aus dem Netz. Mit Speicher nutzt du abends den Solarstrom vom Tag. Weil Kühlen nur einen Teil des Jahres ausmacht, sollte sich der Speicher nach deinem gesamten Verbrauch richten. Was er kostet und wann er sich rechnet, steht im Artikel <a href="/photovoltaik-speicher-lohnt-sich.html">Lohnt sich ein Batteriespeicher?</a></p>',
+  },
+  {
+    f: 'Muss die Solaranlage wegen der Klimaanlage größer werden?',
+    a: '<p>Fürs Kühlen von ein oder zwei Räumen meist nicht, wie das Rechenbeispiel oben zeigt. Anders sieht es aus, wenn du mit den Geräten auch heizen willst oder später eine Wärmepumpe oder ein E-Auto dazukommt. Dann rechnen wir diesen Verbrauch gleich mit ein.</p>',
+  },
+  {
+    f: 'Kann ich mit Solarstrom auch heizen?',
+    a: '<p>Teilweise. Viele Split-Geräte können heizen, und in der Übergangszeit kommt dafür oft noch genug Strom vom Dach. Im Dezember und Januar liefert die Anlage aber nur etwa ein Drittel der Menge vom Juli. Dann kommt ein großer Teil des Heizstroms aus dem Netz.</p>',
+  },
+  {
+    f: 'Gelten die 0 Prozent Umsatzsteuer auch für die Klimaanlage?',
+    a: '<p>In der Regel nicht. Der Steuersatz von 0 Prozent gilt für Solaranlage, Speicher und deren Einbau. Geräte, die den Solarstrom nur verbrauchen, nimmt das Bundesfinanzministerium davon aus. Für die Klimaanlage fallen deshalb normalerweise 19 Prozent an.</p>',
+  },
+  {
+    f: 'Muss der Netzbetreiber von der Klimaanlage wissen?',
+    a: '<p>Ab mehr als 4,2 kW elektrischer Anschlussleistung gilt eine Klimaanlage als steuerbare Verbrauchseinrichtung. Mehrere Geräte im Haushalt werden dafür zusammengezählt. Der Netzbetreiber darf ihren Bezug aus dem Netz dann bei drohender Überlastung vorübergehend auf 4,2 kW begrenzen, und du zahlst dafür weniger Netzentgelt. Dein eigener Solarstrom zählt bei dieser Grenze nicht mit.</p><p>Einzelne Geräte für ein Zimmer liegen meist deutlich darunter. Mehr dazu im Ratgeber zu <a href="/wissen/paragraph-14a-netzentgelt-waermepumpe-wallbox/">§ 14a und Netzentgelt</a>.</p>',
+  },
+  {
+    f: 'Läuft die Klimaanlage bei Stromausfall weiter?',
+    a: '<p>Nur mit einem Speicher, der Ersatzstrom für das Haus liefert und genug Leistung für das Klimagerät hat. Eine normale Solaranlage schaltet sich bei Stromausfall ab. Sag uns im ersten Gespräch, ob dir das wichtig ist.</p>',
+  },
+  {
+    f: 'Was kostet beides zusammen?',
+    a: '<p>Das hängt vom Dach und von den Räumen ab, deshalb nennen wir hier keinen Paketpreis. Anhaltspunkte findest du auf den Seiten zur <a href="/solar/">Solaranlage</a> und zur <a href="/klima/">Klimaanlage</a>. Im Angebot führen wir beides getrennt auf, damit du auch nur einen Teil beauftragen kannst.</p>',
+  },
+];
+
+const quellen = [
+  { herausgeber: 'Europäische Kommission (JRC)', titel: 'PVGIS 5.3, eigene Berechnung vom 18. November 2026', url: 'https://re.jrc.ec.europa.eu/pvg_tools/de/' },
+  { herausgeber: 'Bundesnetzagentur', titel: 'Integration von steuerbaren Verbrauchseinrichtungen', url: 'https://www.bundesnetzagentur.de/DE/Vportal/Energie/SteuerbareVBE/artikel.html' },
+  { herausgeber: 'Bundesministerium der Finanzen', titel: 'Nullsteuersatz für bestimmte Photovoltaikanlagen, Schreiben vom 27. Februar 2023, Abschnitt 12.18 Abs. 9 UStAE', url: 'https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Weitere_Themen/Photovoltaikanlagen/27.02.2023-Nullsteuersatz-fuer-bestimmte_Photovoltaikanlagen.pdf' },
+  { herausgeber: 'Verbraucherzentrale', titel: 'Lohnen sich Batteriespeicher für Photovoltaik-Anlagen?', url: 'https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/lohnen-sich-batteriespeicher-fuer-photovoltaikanlagen-24589' },
+  { herausgeber: 'Verbraucherzentrale', titel: 'Klimaanlage installieren: Was ist zu beachten?', url: 'https://www.verbraucherzentrale.de/wissen/energie/energetische-sanierung/klimaanlage-was-ist-bei-kauf-und-installation-zu-beachten-10525' },
+];
+
+// kWh pro kWp im Monat und Tage, Süddach 35 Grad in Filderstadt (siehe Ratgeber pv-ertrag-region-stuttgart)
+const monate: [string, number, number][] = [['Juni', 133, 30], ['Juli', 136, 31], ['August', 124, 31], ['Dezember', 44, 31], ['Januar', 46, 31]];
+const zahl = (n: number) => n.toLocaleString('de-DE', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+---
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir planen beides zusammen, passend zu Dach, Räumen und Verbrauch. Den Einbau übernimmt unser Partnerbetrieb Celaris aus Karlsruhe."
+  punkte={[
+    ['Herstellerneutral.', 'Wir schauen erst auf dein Haus und dann auf die Geräte.'],
+    ['Direkter Kontakt.', 'Für beide Anlagen sprichst du mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn für dich nur eins von beiden sinnvoll ist, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Einbau von Photovoltaik- und Klimaanlagen"
+  formular={{
+    formular: 'Solar-und-Klima-Seite', betreff: 'Anfrage über die Seite Solar und Klima', vorauswahl: 'Beides',
+    frage: { name: 'vorhaben', text: 'Was ist schon da?', optionen: ['Noch nichts, beides neu', 'Solaranlage ist schon da', 'Klimaanlage ist schon da', 'Es geht um Halle, Büro oder Praxis', 'Weiß ich noch nicht'] },
+  }}
+  fragenTitel="Häufige Fragen zu Solar und Klima"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
+  <section class="sec">
+    <div class="wrap">
+      <h2>Reicht der Solarstrom zum Kühlen?</h2>
+      <p class="danach">An sonnigen Sommertagen in der Regel ja. Gekühlt wird vor allem, wenn die Sonne scheint, und dann liefert auch das Dach am meisten. So viel Strom erzeugt ein Süddach mit 10 kWp im Schnitt:</p>
+      <table class="tabelle">
+        <thead><tr><th scope="col">Monat</th><th scope="col">im ganzen Monat</th><th scope="col">pro Tag</th></tr></thead>
+        <tbody>
+          {monate.map(([m, kwh, tage]) => <tr><th scope="row">{m}</th><td>{zahl(kwh * 10)} kWh</td><td>{Math.round(kwh * 10 / tage)} kWh</td></tr>)}
+        </tbody>
+      </table>
+      <p class="danach">Ein Rechenbeispiel: Zieht ein Klimagerät im Schnitt 500 Watt und läuft acht Stunden, braucht es 4 kWh. Das ist im Juli knapp ein Zehntel dessen, was die Anlage an einem durchschnittlichen Tag liefert. An trüben Tagen und nach Sonnenuntergang kommt der Strom aus dem Speicher oder aus dem Netz.</p>
+      <p class="danach">Eigene Berechnung mit PVGIS für Filderstadt, 35 Grad Dachneigung, ohne Schatten. Alle Monate stehen im Artikel <a href="/wissen/pv-ertrag-region-stuttgart/">Solarertrag in der Region Stuttgart</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>Womit fängst du an?</h2>
+      <div class="arten">
+        <div>
+          <h3>Beides ist neu</h3>
+          <p>Wir legen Zählerschrank, Leitungswege und den Platz für Wechselrichter und Außengerät gemeinsam fest. So muss später nichts doppelt gemacht werden.</p>
+          <p class="passt">Du kannst auch in zwei Schritten bauen.</p>
+        </div>
+        <div>
+          <h3>Solaranlage ist schon da</h3>
+          <p>Wir schauen, wie viel Strom du im Sommer einspeist und welche Räume zu warm werden. Danach richtet sich, welches Klimagerät passt.</p>
+          <p class="passt">Halte dafür am besten deine Ertragsdaten bereit.</p>
+        </div>
+        <div>
+          <h3>Klimaanlage ist schon da</h3>
+          <p>Dann kennen wir ihren Verbrauch und planen die Solaranlage damit. Außengeräte auf dem Dach berücksichtigen wir bei der Belegung, weil sie Schatten werfen können.</p>
+          <p class="passt">Halte dafür am besten deine letzte Stromrechnung bereit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>So läuft es ab</h2>
+      <ol class="ablauf">
+        <li><h3>Gespräch</h3><p>Wir kommen zu dir oder rufen an und schauen uns Dach, Räume, Zählerschrank und Verbrauch an.</p></li>
+        <li><h3>Planung</h3><p>Du bekommst ein Angebot, in dem Solar und Klima getrennt aufgeführt sind. Du entscheidest, was du davon willst.</p></li>
+        <li><h3>Anmeldung</h3><p>Wir kümmern uns um die Netzzusage für die Solaranlage und klären, ob das Klimagerät gemeldet werden muss.</p></li>
+        <li><h3>Einbau</h3><p>Die Celaris GmbH baut beides ein. Wir bleiben dein Ansprechpartner, auch wenn alles längst läuft.</p></li>
+      </ol>
+      <p class="danach">Mehr zu den einzelnen Anlagen: <a href="/solar/">Solaranlage</a> und <a href="/klima/">Klimaanlage</a>.</p>
+    </div>
+  </section>
+</Leistung>

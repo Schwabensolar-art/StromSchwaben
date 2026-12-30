@@ -13,7 +13,7 @@ export const GET: APIRoute = async ({ site }) => {
     urls.push([f === 'index.html' ? '/' : `/${f}`, m?.[1] ?? '']);
   }
   const heute = isoDatum(new Date());
-  for (const p of ['/solar/', '/klima/', '/wissen/', '/wissen/ratgeber/', '/lexikon/', '/mythen/', '/foerderung/', '/wissen/so-arbeiten-wir/']) urls.push([p, heute]);
+  for (const p of ['/solar/', '/klima/', '/solar-und-klima/', '/wissen/', '/wissen/ratgeber/', '/lexikon/', '/mythen/', '/foerderung/', '/wissen/so-arbeiten-wir/']) urls.push([p, heute]);
   for (const e of await ratgeberListe()) if (!e.data.entwurf) urls.push([ratgeberUrl(e), isoDatum(e.data.aktualisiert ?? e.data.veroeffentlicht)]);
   for (const e of await getCollection('lexikon')) urls.push([`/lexikon/${e.id}/`, isoDatum(e.data.geprueft)]);
   for (const e of await getCollection('mythen')) urls.push([`/mythen/${e.id}/`, isoDatum(e.data.geprueft)]);

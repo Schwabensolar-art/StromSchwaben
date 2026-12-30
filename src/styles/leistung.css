@@ -49,3 +49,4 @@
 .leistung .bilder strong{display:block;color:var(--black)}
 @media(max-width:960px){.leistung .zwei{grid-template-columns:1fr}}
 @media(max-width:640px){.leistung .bilder{grid-template-columns:1fr}}
+.leistung h2+.danach{margin:0 0 16px}
