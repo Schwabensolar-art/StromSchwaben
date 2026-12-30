@@ -4,10 +4,12 @@ interface Props {
   formular: string;
   betreff: string;
   vorauswahl?: 'Solar' | 'Klima' | 'Beides';
+  /** Auf Ortsseiten schon ausgefüllt, bleibt änderbar */
+  ort?: string;
   /** Die eine Frage, die zur Seite passt */
   frage: { name: string; text: string; optionen: string[] };
 }
-const { formular, betreff, vorauswahl, frage } = Astro.props;
+const { formular, betreff, vorauswahl, ort, frage } = Astro.props;
 ---
 <form class="anfrage-form" id="anfrage" action="https://formspree.io/f/meebkred" method="POST" aria-labelledby="anfrage-titel">
   <h2 id="anfrage-titel">Unverbindlich anfragen</h2>
@@ -21,7 +23,7 @@ const { formular, betreff, vorauswahl, frage } = Astro.props;
   </fieldset>
   <div class="zeile">
     <div class="feld"><label for="f-name">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
-    <div class="feld"><label for="f-ort">Ort</label><input id="f-ort" type="text" name="ort" placeholder="z.B. Filderstadt" required></div>
+    <div class="feld"><label for="f-ort">Ort</label><input id="f-ort" type="text" name="ort" placeholder="z.B. Filderstadt" value={ort} required></div>
   </div>
   <div class="feld"><label for="f-kontakt">Telefon oder E-Mail</label><input id="f-kontakt" type="text" name="kontakt" required></div>
   <div class="feld">

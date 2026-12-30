@@ -1,0 +1,129 @@
+---
+import Leistung from '../../layouts/Leistung.astro';
+
+const titel = 'Solaranlage und Klimaanlage in Filderstadt';
+const beschreibung = 'Solar und Klima in Filderstadt: Zuschuss der Stadt bis 1.500 Euro, Erträge für dein Dach, Netzbetreiber und kostenlose Beratung vor Ort. Mit Quellen.';
+
+const fragen: { f: string; a: string }[] = [
+  {
+    f: 'Wann beantrage ich den Zuschuss der Stadt?',
+    a: '<p>Erst wenn die Anlage läuft. Der Antrag geht online über Service-BW und muss spätestens am 15. Dezember 2027 vollständig bei der Stadt sein. Du brauchst Rechnung, Zahlungsnachweis, Fotos, die Anmeldung im Marktstammdatenregister und den Nachweis eines Fachbetriebs, dass das Dach voll belegt ist.</p><p>Das Geld wird in der Reihenfolge der vollständigen Anträge vergeben. Frag deshalb vor dem Auftrag bei der Stadt nach, ob noch Mittel da sind, und rechne die Anlage so, dass sie sich auch ohne Zuschuss trägt.</p>',
+  },
+  {
+    f: 'Muss für den Zuschuss auch das Norddach belegt werden?',
+    a: '<p>Nein. Flächen, die nördlicher als Nordwest oder Nordost zeigen, zählen nicht mit. Das gilt auch für verschattete Teile, Dachfenster, vorhandene Solarthermie und die nötigen Sicherheitsabstände.</p>',
+  },
+  {
+    f: 'Lohnt es sich, das ganze Dach zu belegen?',
+    a: '<p>Oft ja, denn größere Anlagen kosten pro Kilowatt weniger. Der Strom, den du nicht selbst brauchst, bringt aber nur die <a href="/wissen/eeg-2027-einspeiseverguetung/">Einspeisevergütung</a>. Wir rechnen deshalb beide Größen durch, einmal passend zum Verbrauch und einmal mit vollem Dach und Zuschuss.</p>',
+  },
+  {
+    f: 'Gibt es den Zuschuss auch bei Solarpflicht?',
+    a: '<p>Nur für den Teil, der über die Pflicht hinausgeht. Die Solarpflicht des Landes gilt bei Neubauten und wenn ein Dach grundlegend saniert wird. Wie groß die Anlage dann mindestens sein muss, steht auf der Seite zur <a href="/solar/">Solaranlage</a>.</p>',
+  },
+  {
+    f: 'Wer ist in Filderstadt der Netzbetreiber?',
+    a: '<p>Das Stromnetz betreibt Netze BW. Dort wird die Solaranlage angemeldet, und von dort kommt auch der neue Zähler. Bei welchem Anbieter du deinen Strom kaufst, spielt dafür keine Rolle. Wie die Anmeldung abläuft, steht im Ratgeber <a href="/wissen/solaranlage-einbau-ablauf-anmeldung/">Solaranlage einbauen</a>.</p>',
+  },
+  {
+    f: 'Fördert die Stadt auch Klimaanlagen?',
+    a: '<p>Nein, für Klimageräte zum Kühlen sieht das Programm keinen Zuschuss vor. Einen Teil der Arbeitskosten kannst du aber über die Einkommensteuer zurückholen. Mehr dazu auf der Seite zur <a href="/klima/">Klimaanlage</a>.</p>',
+  },
+];
+
+const quellen = [
+  { herausgeber: 'Stadt Filderstadt', titel: 'Förderrichtlinie zum Klimaschutz-Förderprogramm 2026/2027 (Stand 29. Juli 2026)', url: 'https://www.filderstadt.de/site/Filderstadt-Internet-2019/get/params_E-1434459387/22847439/F%C3%B6rderrichtlinie%20Klimaschutz.pdf' },
+  { herausgeber: 'Stadt Filderstadt', titel: 'Anmeldung zur Solarberatung', url: 'https://www.filderstadt.de/start/service/solarberatung.html' },
+  { herausgeber: 'Stadt Filderstadt', titel: 'Kommunale Wärmeplanung mit Fachgutachten (endura kommunal)', url: 'https://www.filderstadt.de/start/service/kommunale+waermeplanung.html' },
+  { herausgeber: 'Filderstadtwerke', titel: 'Was tun bei Störfällen (Netzbetreiber Netze BW)', url: 'https://www.filderstadtwerke.de/de/Privatkunden/Strom/Was-tun-bei-Stoerfaellen' },
+  { herausgeber: 'Europäische Kommission (JRC)', titel: 'PVGIS 5.3, eigene Berechnung vom 18. November 2026', url: 'https://re.jrc.ec.europa.eu/pvg_tools/de/' },
+  { herausgeber: 'Verbraucherzentrale', titel: 'Photovoltaik: Was bei der Planung einer Solaranlage wichtig ist', url: 'https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/photovoltaik-was-bei-der-planung-einer-solaranlage-wichtig-ist-5574' },
+];
+
+// PVGIS für Filderstadt, kWh pro kWp und Jahr bei 15, 30 und 45 Grad (siehe Ratgeber pv-ertrag-region-stuttgart)
+const ertrag: [string, number[]][] = [
+  ['Süd', [1079, 1142, 1148]], ['Südost', [1043, 1082, 1075]], ['Südwest', [1039, 1074, 1062]], ['Ost', [951, 924, 875]], ['West', [945, 911, 860]],
+];
+const zahl = (n: number) => n.toLocaleString('de-DE', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+---
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir sitzen selbst in Filderstadt und planen für alle fünf Stadtteile. Den Einbau übernimmt unser Partnerbetrieb Celaris aus Karlsruhe."
+  punkte={[
+    ['Kurzer Weg.', 'Wir sind in Filderstadt zu Hause und schauen uns dein Haus vor Ort an.'],
+    ['Direkter Kontakt.', 'Du sprichst mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn sich eine Anlage für dich nicht lohnt, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Einbau von Photovoltaik- und Klimaanlagen"
+  gebiet={['Filderstadt']}
+  formular={{
+    formular: 'Ortsseite Filderstadt', betreff: 'Anfrage über die Seite Filderstadt', ort: 'Filderstadt',
+    frage: { name: 'stand', text: 'Wo stehst du gerade?', optionen: ['Ich bin noch ganz am Anfang', 'Ich plane konkret', 'Ich habe schon ein Angebot', 'Es geht um Halle, Büro oder Praxis'] },
+  }}
+  fragenTitel="Häufige Fragen aus Filderstadt"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
+  <section class="sec">
+    <div class="wrap">
+      <h2>Was die Stadt dazugibt</h2>
+      <p class="danach">Filderstadt fördert 2026 und 2027 mit einem eigenen Programm. Entscheidend ist, dass die Anlage in diesen beiden Jahren in Betrieb geht.</p>
+      <div class="arten zwei">
+        <div>
+          <h3>Solaranlage auf dem ganzen Dach</h3>
+          <p>150 Euro pro kWp, höchstens 1.500 Euro. Alle geeigneten Dachflächen müssen belegt sein.</p>
+          <p class="passt">Den vollen Betrag gibt es ab 10 kWp.</p>
+        </div>
+        <div>
+          <h3>Solaranlage auf dem vermieteten Haus</h3>
+          <p>150 Euro pro kWp, höchstens 3.000 Euro. Mindestens eine Mietpartei muss Strom vom Dach beziehen.</p>
+          <p class="passt">Den vollen Betrag gibt es ab 20 kWp.</p>
+        </div>
+        <div>
+          <h3>Wärmepumpe</h3>
+          <p>Pauschal 550 Euro, wenn sie eine Öl-, Kohle- oder Gasheizung ersetzt. Alle Fördermittel zusammen dürfen höchstens 60 Prozent der Kosten decken.</p>
+          <p class="passt">Mit der KfW-Förderung kombinierbar.</p>
+        </div>
+        <div>
+          <h3>Balkonkraftwerk</h3>
+          <p>Einmalig 100 Euro pro Haushalt, egal wie viele Module es sind.</p>
+          <p class="passt">Auch für Mieter.</p>
+        </div>
+      </div>
+      <p class="danach">Pro Jahr stehen für alle Bausteine zusammen 120.000 Euro bereit, einen Anspruch darauf gibt es nicht. Alle Bedingungen findest du in unserer <a href="/foerderung/filderstadt-klimaschutz/">Förder-Datenbank</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>Was dein Dach in Filderstadt bringt</h2>
+      <p class="danach">So viele Kilowattstunden liefert jedes kWp im Jahr, je nach Himmelsrichtung und Dachneigung:</p>
+      <table class="tabelle">
+        <thead><tr><th scope="col">Dach zeigt nach</th><th scope="col">15 Grad</th><th scope="col">30 Grad</th><th scope="col">45 Grad</th></tr></thead>
+        <tbody>
+          {ertrag.map(([richtung, werte]) => <tr><th scope="row">{richtung}</th>{werte.map((w) => <td>{zahl(w)}</td>)}</tr>)}
+        </tbody>
+      </table>
+      <p class="danach">Eigene Berechnung mit PVGIS, ohne Schatten. Mehr dazu im Artikel <a href="/wissen/pv-ertrag-region-stuttgart/">Solarertrag in der Region Stuttgart</a>.</p>
+      <p class="danach">Laut Wärmeplan der Stadt stammen rund 70 Prozent der Gebäude in Filderstadt aus der Zeit vor 1979. Bei älteren Häusern schauen wir uns deshalb auch Dacheindeckung, Statik und Zählerschrank genau an.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap schmal">
+      <h2>Kostenlose Beratung der Stadt</h2>
+      <p>Filderstadt bietet eine kostenlose Erstberatung zu Photovoltaik an. Geschulte Beraterinnen und Berater kommen zu dir nach Hause und schauen sich an, was auf deinem Dach möglich ist. Anmelden kannst du dich <a href="https://www.filderstadt.de/start/service/solarberatung.html" target="_blank" rel="noopener">auf der Seite der Stadt</a>.</p>
+      <p>Die Beratung ist unabhängig und ersetzt keine Planung. Sie ist aber ein guter Start, wenn du noch ganz am Anfang stehst. Mit dem Ergebnis kannst du danach gern zu uns kommen.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap schmal">
+      <h2>Klimaanlage in Filderstadt</h2>
+      <p>Wir planen fest eingebaute Split-Geräte für Haus, Wohnung oder Büro. In dicht bebauten Straßen kommt es vor allem auf den Platz für das Außengerät an, damit es die Nachbarn nachts nicht stört. Welche Lärmwerte gelten und was ein Gerät kostet, steht auf der Seite zur <a href="/klima/">Klimaanlage</a>.</p>
+      <p>Hast du schon eine Solaranlage oder willst beides, hilft dir die Seite <a href="/solar-und-klima/">Solar und Klima</a> weiter.</p>
+    </div>
+  </section>
+</Leistung>

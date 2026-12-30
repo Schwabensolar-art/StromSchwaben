@@ -12,6 +12,8 @@ interface Props {
   einleitung: string;
   punkte: [string, string][];
   leistungsart: string;
+  /** Orte für die Suchmaschinen-Daten, Standard ist das ganze Einzugsgebiet */
+  gebiet?: string[];
   formular: ComponentProps<typeof AnfrageFormular>;
   fragenTitel: string;
   /** f = Frage, a = Antwort als HTML aus einem oder mehreren <p> */
@@ -19,7 +21,7 @@ interface Props {
   quellen: ComponentProps<typeof Quellen>['quellen'];
   stand: string;
 }
-const { titel, beschreibung, einleitung, punkte, leistungsart, formular, fragenTitel, fragen, quellen, stand } = Astro.props;
+const { titel, beschreibung, einleitung, punkte, leistungsart, gebiet = ['Stuttgart', 'Esslingen', 'Karlsruhe', 'Filderstadt'], formular, fragenTitel, fragen, quellen, stand } = Astro.props;
 const alsText = (h: string) => h.replace(/<\/p><p>/g, ' ').replace(/<[^>]+>/g, '');
 
 const jsonLd = [
@@ -27,7 +29,7 @@ const jsonLd = [
     '@context': 'https://schema.org', '@type': 'Service', name: titel, serviceType: leistungsart,
     description: beschreibung, url: new URL(Astro.url.pathname, Astro.site).href,
     provider: { '@type': 'LocalBusiness', '@id': 'https://stromschwaben.de/#unternehmen', name: 'StromSchwaben', url: 'https://stromschwaben.de/', telephone: '+49 711 35872858' },
-    areaServed: ['Stuttgart', 'Esslingen', 'Karlsruhe', 'Filderstadt'],
+    areaServed: gebiet,
   },
   {
     '@context': 'https://schema.org', '@type': 'FAQPage',

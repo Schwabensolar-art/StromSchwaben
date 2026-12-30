@@ -75,7 +75,7 @@ Quelle: Netze BW<sup><a href="#q1">1</a></sup>
 
 Die Verbraucherzentrale empfiehlt, **mehrere Angebote von Fachbetrieben** einzuholen. Die Betriebe sollten sich die Gegebenheiten vor Ort vorher angesehen haben.<sup><a href="#q7">7</a></sup> Ein Angebot, das nur auf einem Luftbild beruht, kann Dachzustand, Zählerschrank und Kabelwege nicht richtig einschätzen.
 
-Wer eine **Förderung** nutzen möchte, muss sie laut Verbraucherzentrale beantragt und bewilligt haben, bevor er einen Vertrag unterschreibt.<sup><a href="#q7">7</a></sup> Worauf es beim Angebot selbst ankommt, steht im Ratgeber [PV-Angebot prüfen](/pv-angebot-pruefen.html).
+Wer eine **Förderung** nutzen möchte, muss sie laut Verbraucherzentrale beantragt und bewilligt haben, bevor er einen Vertrag unterschreibt.<sup><a href="#q7">7</a></sup> Einzelne Städte machen es anders: In [Filderstadt](/foerderung/filderstadt-klimaschutz/) stellt man den Antrag erst nach der Inbetriebnahme. Worauf es beim Angebot selbst ankommt, steht im Ratgeber [PV-Angebot prüfen](/pv-angebot-pruefen.html).
 
 ## Schritt 2: Netzanschluss anfragen
 
