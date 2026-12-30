@@ -556,6 +556,15 @@ nav a.nav-wissen{color:var(--black);font-weight:700;box-shadow:inset 0 -2px 0 va
 }
 
 .hero h1 .h1-ort{display:block;font-size:1rem;font-weight:600;line-height:1.5;letter-spacing:0;color:var(--muted);margin-bottom:14px}
+.cf-wahl{border:0;padding:0;margin:0 0 14px;min-width:0}
+.cf-wahl legend{display:block;padding:0;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px}
+.cf-wahl div{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cf-wahl label{position:relative;display:block;margin:0;text-transform:none;letter-spacing:0;cursor:pointer}
+.cf-wahl input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer}
+.cf-wahl span{display:block;padding:11px 6px;border:1px solid var(--border);border-radius:8px;text-align:center;font-size:0.875rem;font-weight:600;color:var(--black);background:var(--white);transition:border-color .15s}
+.cf-wahl input:hover+span{border-color:#888}
+.cf-wahl input:checked+span{background:var(--black);border-color:var(--black);color:var(--white)}
+.cf-wahl input:focus-visible+span{outline:2px solid var(--black);outline-offset:2px}
 /* Anfrage-Fenster oben */
 #anfrage{border:0;padding:0;margin:72px auto auto;width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 96px);border-radius:12px;background:var(--white);color:var(--black);box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:auto}
 #anfrage::backdrop{background:rgba(0,0,0,.45)}
@@ -576,6 +585,7 @@ nav a.nav-wissen{color:var(--black);font-weight:700;box-shadow:inset 0 -2px 0 va
 }
 </style>
 <link rel="stylesheet" href="/kontakt-leiste.css">
+<script defer src="/herkunft.js"></script>
 </head>
 <body>
 
@@ -1139,12 +1149,13 @@ document.querySelectorAll('.r-body').forEach(b=>{
         </div>
       </div>
       <form class="contact-form" action="https://formspree.io/f/meebkred" method="POST">
+        <fieldset class="cf-group cf-wahl"><legend>Wofür interessierst du dich?</legend><div><label><input type="radio" name="interesse" value="Solar" required><span>Solar</span></label><label><input type="radio" name="interesse" value="Klima" required><span>Klima</span></label><label><input type="radio" name="interesse" value="Beides" required><span>Beides</span></label></div></fieldset>
         <div class="cf-group"><label>Name</label><input type="text" name="name" placeholder="Max Mustermann" required></div>
         <div class="cf-group"><label>Telefon oder E-Mail</label><input type="text" name="kontakt" placeholder="+49 711 ... oder deine@email.de" required></div>
         <div class="cf-group"><label>Ort</label><input type="text" name="ort" placeholder="z.B. Stuttgart, Esslingen, Leinfelden" required></div>
         <div class="cf-group"><label>Wo stehst du gerade?</label><select name="thema" id="kontakt-thema" required><option value="">Bitte wählen</option><option>Ich habe schon ein Angebot und bin unsicher</option><option>Ich überlege noch, ob es sich lohnt</option><option>Ich plane konkret und suche die richtige Beratung</option><option>Ich habe eine Gewerbehalle oder einen Betrieb</option><option>Ich bin noch ganz am Anfang</option><option>Ich interessiere mich für das Mietmodell</option><option>Ich interessiere mich für Contracting</option></select></div>
         <div class="cf-group"><label>Nachricht (optional)</label><textarea name="nachricht" rows="3" placeholder="Was du schon weißt: Dachgröße, Ausrichtung, Verbrauch..."></textarea></div>
-        <input type="hidden" name="_replyto" value="info@stromschwaben.de"><button type="submit" class="cf-submit">Anfrage abschicken</button>
+        <input type="hidden" name="_replyto" value="info@stromschwaben.de"><input type="hidden" name="formular" value="Kontaktbereich"><input type="hidden" name="quelle" value="Nicht erkennbar"><input type="hidden" name="seite" value="Startseite"><button type="submit" class="cf-submit">Anfrage abschicken</button>
         <p class="cf-hint">Wir melden uns innerhalb von 24 Stunden. Mit der Anfrage entstehen keine Kosten und keine Verpflichtungen.</p>
       </form>
     </div>
@@ -1162,6 +1173,7 @@ document.querySelectorAll('.r-body').forEach(b=>{
     <button type="button" class="af-zu" aria-label="Fenster schließen" onclick="document.getElementById('anfrage').close()"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   </div>
   <form action="https://formspree.io/f/meebkred" method="POST">
+    <fieldset class="cf-group cf-wahl"><legend>Wofür interessierst du dich?</legend><div><label><input type="radio" name="interesse" value="Solar" required><span>Solar</span></label><label><input type="radio" name="interesse" value="Klima" required><span>Klima</span></label><label><input type="radio" name="interesse" value="Beides" required><span>Beides</span></label></div></fieldset>
     <div class="af-zeile">
       <div class="cf-group"><label for="af-name">Name</label><input id="af-name" type="text" name="name" placeholder="Max Mustermann" autocomplete="name" required></div>
       <div class="cf-group"><label for="af-ort">Ort</label><input id="af-ort" type="text" name="ort" placeholder="z.B. Filderstadt" required></div>
@@ -1169,7 +1181,7 @@ document.querySelectorAll('.r-body').forEach(b=>{
     <div class="cf-group"><label for="af-kontakt">Telefon oder E-Mail</label><input id="af-kontakt" type="text" name="kontakt" placeholder="+49 711 ... oder deine@email.de" required></div>
     <div class="cf-group"><label for="anfrage-thema">Wo stehst du gerade?</label><select name="thema" id="anfrage-thema" required><option value="">Bitte wählen</option><option>Ich habe schon ein Angebot und bin unsicher</option><option>Ich überlege noch, ob es sich lohnt</option><option>Ich plane konkret und suche die richtige Beratung</option><option>Ich habe eine Gewerbehalle oder einen Betrieb</option><option>Ich bin noch ganz am Anfang</option><option>Ich interessiere mich für das Mietmodell</option><option>Ich interessiere mich für Contracting</option></select></div>
     <div class="cf-group"><label for="af-nachricht">Nachricht (optional)</label><textarea id="af-nachricht" name="nachricht" rows="3" placeholder="Was du schon weißt: Dachgröße, Ausrichtung, Verbrauch..."></textarea></div>
-    <input type="hidden" name="_replyto" value="info@stromschwaben.de"><input type="hidden" name="quelle" value="Anfrage-Fenster">
+    <input type="hidden" name="_replyto" value="info@stromschwaben.de"><input type="hidden" name="formular" value="Anfrage-Fenster"><input type="hidden" name="quelle" value="Nicht erkennbar"><input type="hidden" name="seite" value="Startseite">
     <button type="submit" class="cf-submit">Anfrage abschicken</button>
     <p class="af-tel">Lieber direkt sprechen? <a href="tel:+4971135872858">+49 711 35872858</a></p>
   </form>
@@ -1181,7 +1193,8 @@ document.querySelectorAll('.r-body').forEach(b=>{
   if (!fenster || typeof fenster.showModal !== 'function') return;
   function oeffne() {
     if (!fenster.open) fenster.showModal();
-    setTimeout(function () { document.getElementById('af-name').focus(); }, 50);
+    setTimeout(function () { var erste = fenster.querySelector('input[name="interesse"]:checked') || fenster.querySelector('input[name="interesse"]');
+      erste.focus({ preventScroll: true }); }, 50);
   }
   window.oeffneAnfrage = oeffne;
   document.addEventListener('click', function (e) {
@@ -1498,7 +1511,21 @@ function setKontaktThema(value) {
       }
     }
   });
+  if (/Mietmodell|Contracting/.test(value)) {
+    document.querySelectorAll('input[name="interesse"][value="Solar"]').forEach(function (r) { r.checked = true; });
+  }
 }
+
+/* Hinweistext im Nachrichtenfeld passend zur Auswahl */
+document.addEventListener('change', function (e) {
+  if (e.target.name !== 'interesse') return;
+  var hinweis = {
+    Solar: 'Was du schon weißt: Dachgröße, Ausrichtung, Verbrauch...',
+    Klima: 'Was du schon weißt: Anzahl und Größe der Räume, Haus oder Wohnung...',
+    Beides: 'Was du schon weißt: Dach, Verbrauch, Räume, die du kühlen willst...'
+  };
+  e.target.form.elements.nachricht.placeholder = hinweis[e.target.value];
+});
 </script>
 
 <script>
