@@ -1,0 +1,125 @@
+---
+import Leistung from '../../layouts/Leistung.astro';
+
+const titel = 'Solaranlage und Klimaanlage in Karlsruhe';
+const beschreibung = 'Solar und Klima in Karlsruhe: Warum der KlimaBonus ab 2027 keine Solaranlagen mehr fördert, was in der Durlacher Altstadt gilt und was dein Dach bringt.';
+
+const fragen: { f: string; a: string }[] = [
+  {
+    f: 'Zahlt die Stadt Karlsruhe noch einen Zuschuss für Solaranlagen?',
+    a: '<p>Nein. Das Geld für 2026 ist aufgebraucht. In den Richtlinien, die ab dem 1. Januar 2027 gelten, kommen Solaranlagen nicht mehr vor. Viele Internetseiten nennen noch den alten Zuschuss von 250 Euro pro kWp. Rechne nicht mehr damit.</p>',
+  },
+  {
+    f: 'Was fördert der KlimaBonus Karlsruhe ab 2027?',
+    a: '<p>Er fördert die Dämmung von Fassade, Dach, oberster Geschossdecke und Kellerdecke sowie neue Fenster und Außentüren. Die Stadt zahlt bis zu 10 Prozent der Handwerkerkosten, beim Einfamilienhaus höchstens 5.000 Euro. Die förderfähigen Kosten müssen mindestens 20.000 Euro betragen. Außerdem gibt es 2.000 Euro für den Umbau alter Fernwärmestationen. Den Antrag stellst du, bevor die Arbeiten beginnen.</p>',
+  },
+  {
+    f: 'Darf ich in der Durlacher Altstadt eine Solaranlage bauen?',
+    a: '<p>Ja, wenn man die Dachfläche von Straßen und Plätzen aus nicht sieht. Zusätzlich brauchst du eine Genehmigung der Denkmalschutzbehörde. Zeigt nur die Straßenseite zur Sonne, kann es sein, dass keine Anlage möglich ist. Frag bei der Stadt nach, bevor du etwas beauftragst.</p>',
+  },
+  {
+    f: 'Wer ist in Karlsruhe der Netzbetreiber?',
+    a: '<p>Das ist die Stadtwerke Karlsruhe Netzservice GmbH. Der Elektrobetrieb meldet deine Solaranlage dort mit deiner Vollmacht im Online-Portal an. Wie das allgemein abläuft, steht im Ratgeber <a href="/wissen/solaranlage-einbau-ablauf-anmeldung/">Solaranlage einbauen</a>.</p>',
+  },
+  {
+    f: 'Ihr sitzt in Filderstadt. Wer kommt zu mir nach Karlsruhe?',
+    a: '<p>Wir planen und bleiben dein Ansprechpartner. Eingebaut wird die Anlage von Celaris, und der Betrieb sitzt in Karlsruhe.</p>',
+  },
+];
+
+const quellen = [
+  { herausgeber: 'Stadt Karlsruhe', titel: 'Richtlinien zum Förderprogramm „KlimaBonus Karlsruhe“ (Stand: Januar 2027)', url: 'https://www.karlsruhe.de/fileadmin/user_upload/05_Mobilitaet_Stadtbild/058_Wohnen/Richtlinien_KlimaBonus_Karlsruhe.pdf' },
+  { herausgeber: 'Stadt Karlsruhe', titel: 'Wohnen und Wohnraumförderung, Abschnitt KlimaBonus', url: 'https://www.karlsruhe.de/mobilitaet-stadtbild/bauen-und-immobilien/wohnen' },
+  { herausgeber: 'Stadt Karlsruhe', titel: 'Gestaltungssatzung Altstadt Durlach (in Kraft seit 15. November 2019)', url: 'https://geoportal.karlsruhe.de/pdf/bplan/B_868_T.pdf' },
+  { herausgeber: 'Stadt Karlsruhe', titel: 'Satzung zum Schutz der Gesamtanlage „Altstadt Durlach“', url: 'https://www.karlsruhe.de/fileadmin/user_upload/01_Stadt_Rathaus/013_Verwaltung_und_Stadtpolitik/Stadtrecht/6_Bau-_und_Wohnungswesen/6-4-1_Gesamtanlage_Altstadt-Durlach.pdf' },
+  { herausgeber: 'Karlsruher Energie- und Klimaschutzagentur', titel: 'Beratung: Photovoltaik', url: 'https://www.kek-karlsruhe.de/eigentuemer-innen/angebote/photovoltaik/' },
+  { herausgeber: 'Stadtwerke Karlsruhe Netzservice', titel: 'Photovoltaikanlage anmelden', url: 'https://www.netzservice-swka.de/netze/fuer-erzeuger/erzeugungsanlage-anmelden/photovoltaikanlage.php' },
+  { herausgeber: 'Europäische Kommission (JRC)', titel: 'PVGIS 5.3, eigene Berechnung vom 18. November 2026', url: 'https://re.jrc.ec.europa.eu/pvg_tools/de/' },
+];
+
+// PVGIS für Karlsruhe bei 35 Grad (siehe Ratgeber pv-ertrag-region-stuttgart), kWh pro kWp und Jahr
+const ertrag: [string, number][] = [['Süd', 1136], ['West', 893]];
+const zahl = (n: number) => n.toLocaleString('de-DE', { useGrouping: 'always' } as Intl.NumberFormatOptions);
+---
+<Leistung
+  titel={titel}
+  beschreibung={beschreibung}
+  einleitung="Wir planen deine Anlage und bleiben dein Ansprechpartner. Den Einbau übernimmt unser Partnerbetrieb Celaris, der direkt in Karlsruhe sitzt."
+  punkte={[
+    ['Einbau aus Karlsruhe.', 'Celaris hat seinen Sitz in der Stadt.'],
+    ['Direkter Kontakt.', 'Du sprichst mit Anton oder Manuel.'],
+    ['Ehrliche Einschätzung.', 'Wenn sich eine Anlage für dich nicht lohnt, sagen wir dir das.'],
+  ]}
+  leistungsart="Planung und Einbau von Photovoltaik- und Klimaanlagen"
+  gebiet={['Karlsruhe']}
+  formular={{
+    formular: 'Ortsseite Karlsruhe', betreff: 'Anfrage über die Seite Karlsruhe', ort: 'Karlsruhe',
+    frage: { name: 'stand', text: 'Wo stehst du gerade?', optionen: ['Ich bin noch ganz am Anfang', 'Ich plane konkret', 'Ich habe schon ein Angebot', 'Es geht um Halle, Büro oder Praxis'] },
+  }}
+  fragenTitel="Häufige Fragen aus Karlsruhe"
+  fragen={fragen}
+  quellen={quellen}
+  stand="30. Dezember 2026"
+>
+  <section class="sec">
+    <div class="wrap schmal">
+      <h2>Welche Förderung es in Karlsruhe gibt</h2>
+      <p>Bis 2026 hat die Stadt neue Solaranlagen mit dem KlimaBonus bezuschusst. Das ist vorbei: Ab dem 1. Januar 2027 fördert das Programm nur noch Dämmung, Fenster, Außentüren und den Umbau alter Fernwärmestationen.</p>
+      <p>Diese Vorteile kannst du für deine Solaranlage weiter nutzen:</p>
+      <ul>
+        <li><a href="/foerderung/nullsteuersatz-photovoltaik/">Keine Mehrwertsteuer</a> auf Solaranlage und Speicher am Wohnhaus</li>
+        <li><a href="/foerderung/lbank-wohnen-mit-zukunft-photovoltaik/">Günstiger Kredit der L-Bank</a>, wenn du selbst im Haus wohnst</li>
+        <li><a href="/wissen/eeg-2027-einspeiseverguetung/">Einspeisevergütung</a> für den Strom, den du nicht selbst brauchst</li>
+      </ul>
+      <p>Für eine neue Wärmepumpe gibt es die <a href="/foerderung/kfw-458-heizungsfoerderung/">Heizungsförderung der KfW</a>. Den Kredit und die Heizungsförderung beantragst du, bevor die Arbeiten beginnen.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap">
+      <h2>Was dein Dach in Karlsruhe bringt</h2>
+      <p class="danach">So viel Strom liefert eine Solaranlage im Jahr bei 35 Grad Dachneigung:</p>
+      <table class="tabelle">
+        <thead><tr><th scope="col">Dach zeigt nach</th><th scope="col">pro kWp</th><th scope="col">mit 10 kWp</th></tr></thead>
+        <tbody>
+          {ertrag.map(([richtung, w]) => <tr><th scope="row">{richtung}</th><td>{zahl(w)} kWh</td><td>rund {zahl(Math.round(w / 10) * 100)} kWh</td></tr>)}
+        </tbody>
+      </table>
+      <p class="danach">Eigene Berechnung mit PVGIS, ohne Schatten von Bäumen und Nachbarhäusern. Weitere Werte für Karlsruhe stehen im Artikel <a href="/wissen/pv-ertrag-region-stuttgart/">Solarertrag in der Region Stuttgart</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <h2>Solar und Klima in der Durlacher Altstadt</h2>
+      <p class="danach">Die Altstadt von Durlach steht als Ganzes unter Denkmalschutz. Die Stadt hat dort genau festgelegt, wo Solaranlagen und Klimageräte erlaubt sind. Für beides brauchst du außerdem eine Genehmigung der Denkmalschutzbehörde.</p>
+      <div class="arten zwei">
+        <div>
+          <h3>Solaranlage</h3>
+          <p>Erlaubt ist sie nur auf Dachflächen, die man von Straßen und Plätzen aus nicht sieht. Die Module liegen parallel zum Dach, höchstens 20 Zentimeter über den Ziegeln. Zu First, Traufe und Seitenkanten bleiben mindestens 30 Zentimeter frei.</p>
+        </div>
+        <div>
+          <h3>Klimaanlage</h3>
+          <p>Das Außengerät darf man von der Straße aus nicht sehen. Seine Farbe muss zu Dach oder Fassade passen. Wer sich nicht daran hält, riskiert ein Bußgeld.</p>
+        </div>
+      </div>
+      <p class="danach">Die Stadt schreibt selbst, dass deshalb nicht auf jedem Haus eine Anlage möglich ist. Wir schauen uns das mit dir an, bevor du Geld ausgibst.</p>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="wrap schmal">
+      <h2>Kostenlose Beratung in Karlsruhe</h2>
+      <p>Die Karlsruher Energie- und Klimaschutzagentur (KEK) berät Eigentümer 45 Minuten lang kostenlos zu Solaranlagen: in der Hebelstraße 15, am Telefon oder online. Gegen einen kleinen Eigenanteil kommt sie auch zu dir nach Hause. Gehört dir eine Wohnung, kommt sie auf Wunsch in die Eigentümerversammlung.</p>
+      <p>Einen Termin bekommst du <a href="https://www.kek-karlsruhe.de/eigentuemer-innen/angebote/photovoltaik/" target="_blank" rel="noopener">auf der Seite der KEK</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap schmal">
+      <h2>Klimaanlage in Karlsruhe</h2>
+      <p>Wir planen fest eingebaute Split-Geräte für Haus, Wohnung oder Büro. Was ein Gerät kostet, wie laut es sein darf und wer zustimmen muss, steht auf der Seite zur <a href="/klima/">Klimaanlage</a>.</p>
+      <p>Hast du schon eine Solaranlage oder willst beides, hilft dir die Seite <a href="/solar-und-klima/">Solar und Klima</a> weiter.</p>
+    </div>
+  </section>
+</Leistung>
